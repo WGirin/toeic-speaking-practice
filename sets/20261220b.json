@@ -1,0 +1,120 @@
+{
+ "id": "20261220b",
+ "date": "2026-12-20",
+ "items": [
+  {
+   "key": "q01",
+   "part": 1,
+   "title": "Q1 · 소리 내어 읽기",
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "prep": 45,
+   "ans": 45,
+   "passage": "Good morning, and welcome to the Metro Traffic Report on Radio 101. Traffic is moving slowly on Highway 9 because of road construction near Pine Street. Drivers heading downtown should use Oak Avenue, Maple Road, or the Central Bridge instead. Buses and trains are running on time this morning. Remember to leave a few minutes early, and drive safely. Our next update will be at eight thirty.",
+   "sample": "Good morning, / and welcome to the Metro Traffic Report / on Radio 101. / Traffic is moving slowly on Highway 9 / because of road construction near Pine Street. / Drivers heading downtown should use Oak Avenue, ↗ Maple Road, ↗ or the Central Bridge ↘ instead. ...",
+   "points": [
+    "Radio 101(one-oh-one), Highway 9, eight thirty 같은 숫자를 또렷하게",
+    "나열(Oak Avenue, Maple Road, or the Central Bridge)은 앞 둘 올리고 마지막 내리기",
+    "construction, downtown, update 강세 위치",
+    "because 앞, 쉼표 뒤에서 짧게 끊기"
+   ]
+  },
+  {
+   "key": "q03",
+   "part": 2,
+   "title": "Q3 · 사진 묘사하기",
+   "dir": "사진을 가능한 한 자세히 묘사하세요.",
+   "prep": 45,
+   "ans": 30,
+   "sceneText": "사무실 회의실. 여자 한 명이 화이트보드 앞에서 그래프를 가리키며 발표하고, 테이블에 세 사람이 앉아 있어요. 한 남자는 노트에 무언가를 적고, 다른 사람은 커피잔을 들고 있어요. 테이블 위에 노트북과 서류가 놓여 있고, 창밖으로 높은 건물이 보여요.",
+   "sample": "This picture was taken in a meeting room. In front of a whiteboard, a woman is giving a presentation, and she is pointing at a graph. Three people are sitting at the table and listening to her. One man is writing something in his notebook, and another person is holding a coffee cup. There are some laptops and papers on the table. Through the window, I can see tall buildings. It looks like a busy business meeting.",
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken in a meeting room)",
+    "발표하는 사람부터: 위치 + 동작 (In front of a whiteboard, ~ is pointing at)",
+    "나머지 사람들 동작을 현재진행형으로 하나씩",
+    "사물과 배경(창밖 건물) 후 느낌 한 문장"
+   ]
+  },
+  {
+   "key": "q07",
+   "part": 3,
+   "title": "Q7 · 질문에 답하기",
+   "dir": "질문에 답하세요.",
+   "prep": 3,
+   "ans": 30,
+   "ctx": "Imagine that a Canadian marketing firm is doing research in your country. You have agreed to participate in a telephone interview about exercise.",
+   "q": "What are the advantages of exercising at a gym instead of exercising outdoors?",
+   "sample": "I think there are several advantages of exercising at a gym. First, I can exercise regardless of the weather. In winter, it is too cold to run outside, but at a gym I can use a treadmill anytime. Second, a gym has a lot of equipment, so I can do many different kinds of exercise. Also, there are trainers who can help me use the machines correctly. For these reasons, I prefer exercising at a gym.",
+   "points": [
+    "입장 한 문장 → 이유 2개(First, Second) → 예시 → 마무리",
+    "날씨, 운동 기구, 트레이너처럼 구체적인 이유",
+    "겨울에 밖이 춥다 같은 자기 경험 예시 하나",
+    "Because로 문장을 따로 시작하지 않기, 30초 거의 다 쓰기"
+   ]
+  },
+  {
+   "key": "q10",
+   "part": 4,
+   "title": "Q10 · 제공된 정보로 답하기",
+   "dir": "일정표를 읽고 전화 문의에 답하세요. 질문은 두 번 읽어 줘요.",
+   "read": 45,
+   "prep": 3,
+   "ans": 30,
+   "twice": true,
+   "ctx": "Hi, I'm interested in the Winter Arts Festival at your community center, and I'd like to get some information.",
+   "q": "Could you tell me about all the activities that are scheduled after lunch?",
+   "sample": "Sure. After lunch, there are two activities. First, from 1 to 2 p.m., Ben Torres will give a pottery demonstration. Unfortunately, the photography talk from 2 to 3 has been canceled. Then, from 3 to 4:30, there is a children's craft workshop led by Lily Moore. Children under 12 can attend for free, so it's a great event for families.",
+   "points": [
+    "오후 활동이 몇 개인지 먼저 말하기",
+    "시간 순서대로, 시간·활동·진행자",
+    "취소된 사진 강연도 짚어 주기 (has been canceled)",
+    "어린이 무료 같은 관련 정보로 마무리"
+   ]
+  },
+  {
+   "key": "q11",
+   "part": 5,
+   "title": "Q11 · 의견 제시하기",
+   "dir": "의견과 이유, 예시를 들어 답하세요.",
+   "prep": 45,
+   "ans": 60,
+   "q": "When choosing a job, which of the following is the most important to you: the salary, the coworkers, or the location of the workplace? Give specific reasons and examples to support your opinion.",
+   "sample": "When choosing a job, I think the coworkers are the most important to me. First, I spend most of my day with my coworkers, so a good relationship makes work much more enjoyable. For example, at my current company, my team members help each other when there is a problem, and this makes me less stressed even when I'm busy. Second, I can learn a lot from good coworkers. When I started my job, a senior colleague taught me many useful skills, and I improved quickly. Of course, salary is also important, but if the people around me are unpleasant, I don't think I can stay at the company for a long time. For these reasons, I believe coworkers are the most important factor.",
+   "points": [
+    "첫 문장에 셋 중 하나를 분명히 고르기",
+    "이유 2개 + 회사 경험 예시 (과거 시제 정확히: started, taught, improved)",
+    "다른 선택지(급여)를 짧게 인정하고 반박",
+    "마무리 문장, 60초 거의 다 쓰기"
+   ]
+  }
+ ],
+ "info": {
+  "title": "Winter Arts Festival",
+  "sub": "Saturday, January 17 · Lakeview Community Center, Main Hall · Tickets: $15 (free for children under 12)",
+  "rows": [
+   {
+    "t": "10:00 – 10:30",
+    "d": "Opening remarks (Mark Evans, Center Director)"
+   },
+   {
+    "t": "10:30 – 12:00",
+    "d": "Painting class: Winter Landscapes (Grace Kim)"
+   },
+   {
+    "t": "12:00 – 1:00",
+    "d": "Lunch break (food trucks in the parking lot)"
+   },
+   {
+    "t": "1:00 – 2:00",
+    "d": "Pottery demonstration (Ben Torres)"
+   },
+   {
+    "t": "2:00 – 3:00",
+    "d": "Photography talk: CANCELED"
+   },
+   {
+    "t": "3:00 – 4:30",
+    "d": "Children's craft workshop (Lily Moore)"
+   }
+  ]
+ }
+}

@@ -4,7 +4,7 @@
 
 - 문제 세트: `sets/YYYYMMDD.json`, 최신 세트는 `sets/index.json`의 `latest`
 - 세트 구성: 토요일은 11문항 전체, 나머지 요일은 Q1, Q3, Q7, Q10, Q11 다섯 문항(Q7에 ctx, Q10에 read:45와 ctx, 일정표는 info)
-- 녹음 파일 이름: `MMDD_q01.webm` ~ `MMDD_q11.webm`
+- 녹음 파일 이름: `MMDD_q01.webm` ~ `MMDD_q11.webm` (세트에 `filePrefix`가 있으면 그 접두어). 같은 날 세트가 둘이면 새 세트에 `YYYYMMDDb`처럼 다른 id를 쓰고, `sets/index.json`의 `byPrefix`에 파일 접두어 → 세트 id를 적어요.
 - 시간: Q1-2 준비 45/답변 45초, Q3-4 45/30초, Q5-7 질문 후 3초/15·15·30초, Q8-10 정보 45초 + 3초/15·15·30초(Q10 질문 두 번), Q11 45/60초
 
 ## 세트 JSON 형식

@@ -21,7 +21,7 @@ async function loadRecs() {
 
 const mmdd = () => SET.date.slice(5).replace('-', '');
 const extOf = t => /webm/.test(t) ? 'webm' : /ogg/.test(t) ? 'ogg' : /wav/.test(t) ? 'wav' : /mpeg/.test(t) ? 'mp3' : 'm4a';
-const fname = (it, r) => `${mmdd()}_${it.key}.${extOf(r ? r.type : '')}`;
+const fname = (it, r) => `${SET.filePrefix || mmdd()}_${it.key}.${extOf(r ? r.type : '')}`;
 
 function sceneSVG(key) {
   if (key === 'street') return `<svg class="scene" viewBox="0 0 640 380" role="img" aria-label="길거리 장면">
@@ -399,7 +399,7 @@ async function restoreKept() {
 let INDEX = null;
 async function renderPast() {
   const ids = (INDEX && (INDEX.sets && INDEX.sets.length ? INDEX.sets : [INDEX.latest])) || [];
-  const sorted = [...new Set(ids)].filter(Boolean).sort().reverse();
+  const sorted = [...new Set(ids)].filter(Boolean);
   $('plist').innerHTML = sorted.map(id => `<li data-set="${esc(id)}" class="${SET && SET.id === id ? 'cur' : ''}"><span>${esc(id.slice(0, 4) + '-' + id.slice(4, 6) + '-' + id.slice(6, 8))} <span class="tag" data-n="${esc(id)}"></span></span>
     <button class="sec" data-open="${esc(id)}">${SET && SET.id === id ? '지금 세트' : '이 세트 풀기'}</button></li>`).join('') || '<li class="hint">아직 지난 문제가 없어요.</li>';
   for (const id of sorted) {
