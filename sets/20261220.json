@@ -9,7 +9,14 @@
    "dir": "화면의 지문을 소리 내어 읽으세요.",
    "passage": "Attention, shoppers. Thank you for visiting Greenfield Market. This weekend only, all fresh fruits, vegetables, and baked goods are twenty percent off. In addition, customers who spend more than fifty dollars will receive a free reusable shopping bag. Our café on the second floor is also offering complimentary coffee samples until noon. We appreciate your business and hope you enjoy your visit.",
    "prep": 45,
-   "ans": 45
+   "ans": 45,
+   "sample": "(지문을 그대로 읽기) Attention, shoppers. / Thank you for visiting Greenfield Market. / This weekend only, / all fresh fruits, ↗ vegetables, ↗ and baked goods ↘ are twenty percent off. ...",
+   "points": [
+    "나열(fruits, vegetables, and baked goods)은 앞 두 개 올리고 마지막만 내리기",
+    "twenty percent, fifty dollars처럼 숫자에 강세",
+    "complimentary, reusable, appreciate 발음과 강세 위치",
+    "쉼표·마침표에서 짧게 끊고, 끝까지 45초 안에 읽기"
+   ]
   },
   {
    "key": "q02",
@@ -18,7 +25,14 @@
    "dir": "화면의 지문을 소리 내어 읽으세요.",
    "passage": "Welcome to Business Today, the program that brings you the latest news from the worlds of finance, technology, and marketing. I'm your host, Laura Chen. On today's show, we'll talk with the founder of a successful online bookstore, share some practical tips for managing your monthly budget, and hear from listeners about their favorite productivity apps. So stay tuned, and let's get started.",
    "prep": 45,
-   "ans": 45
+   "ans": 45,
+   "sample": "(지문을 그대로 읽기) Welcome to Business Today, / the program that brings you the latest news / from the worlds of finance, ↗ technology, ↗ and marketing. ↘ ...",
+   "points": [
+    "프로그램 이름 Business Today와 사람 이름 Laura Chen은 또렷하게",
+    "세 가지 나열(talk with..., share..., hear from...)의 억양",
+    "productivity, practical, successful 강세",
+    "So stay tuned, and let's get started.는 밝게 끝맺기"
+   ]
   },
   {
    "key": "q03",
@@ -28,7 +42,14 @@
    "scene": "cafe",
    "sceneText": "카페 안. 계산대 뒤에서 바리스타가 커피를 만들고, 손님 한 명이 줄을 서 있어요. 창가 테이블에서는 두 사람이 노트북을 펴 놓고 이야기하고, 창밖과 선반에 화분이 있어요.",
    "prep": 45,
-   "ans": 30
+   "ans": 30,
+   "sample": "This picture was taken in a café. In the middle of the picture, a barista in an apron is making a drink behind the counter. Next to him, there is a large coffee machine. On the right side, a woman is waiting in line, and she is holding a bag. In the background, two people are sitting at a table by the window, and they are looking at a laptop together. There are some plants on the shelf and by the window. Overall, it looks like a calm and busy morning at the café.",
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken in ~)",
+    "가장 눈에 띄는 사람부터 위치 표현과 함께 (In the middle / On the right)",
+    "현재진행형으로 동작 묘사 (is making, is waiting)",
+    "사물·배경 한두 개 더하고 느낌 한 문장으로 마무리"
+   ]
   },
   {
    "key": "q04",
@@ -38,7 +59,14 @@
    "scene": "street",
    "sceneText": "길거리. 과일 가게 차양 아래에서 상인이 과일을 진열하고, 버스 정류장에서 남자가 신문을 읽으며 기다려요. 자전거를 탄 여자가 지나가고, 뒤로 건물과 가로수가 있어요.",
    "prep": 45,
-   "ans": 30
+   "ans": 30,
+   "sample": "This picture shows a street in a city. On the left side, a vendor is arranging fruit under a red awning. In the middle, a woman is riding a bicycle on the road. On the right, a man is waiting at a bus stop, and he is reading a newspaper. In the background, I can see some tall buildings and a tree. It seems like a sunny and peaceful day.",
+   "points": [
+    "장소 → 주요 인물 → 배경 → 느낌 순서",
+    "위치 표현 다양하게 (On the left / In the background)",
+    "사람마다 동작 하나 + 옷이나 물건 하나",
+    "30초 안에 멈춤 없이 끝내기"
+   ]
   },
   {
    "key": "q05",
@@ -48,7 +76,14 @@
    "ctx": "Imagine that a marketing firm is doing research in your country. You have agreed to participate in a telephone interview about public libraries.",
    "q": "When was the last time you went to a library, and what did you do there?",
    "prep": 3,
-   "ans": 15
+   "ans": 15,
+   "sample": "The last time I went to a library was last weekend. I went there to study for my English test, and I also borrowed a few books.",
+   "points": [
+    "과거 시간 표현으로 바로 시작 (The last time I went ~ was ~)",
+    "동사를 과거형으로 (went, studied, borrowed)",
+    "무엇을 했는지 두 가지 정도",
+    "15초 안에 두 문장"
+   ]
   },
   {
    "key": "q06",
@@ -57,7 +92,14 @@
    "dir": "질문에 답하세요.",
    "q": "Do you prefer to read books borrowed from a library or to buy your own books? Why?",
    "prep": 3,
-   "ans": 15
+   "ans": 15,
+   "sample": "I prefer to borrow books from a library, because it saves money. Also, I usually read a book only once, so I don't need to keep it at home.",
+   "points": [
+    "첫 문장에 선택을 분명히 (I prefer to ~)",
+    "이유는 because로 같은 문장 안에 붙이기",
+    "이유 하나 더 (Also, ~)",
+    "15초 안에 끝내기"
+   ]
   },
   {
    "key": "q07",
@@ -66,7 +108,14 @@
    "dir": "질문에 답하세요.",
    "q": "What are some advantages of studying at a library instead of at home?",
    "prep": 3,
-   "ans": 30
+   "ans": 30,
+   "sample": "There are a few advantages of studying at a library. First, it is very quiet, so I can focus better than at home. At home, I often get distracted by my phone or the TV. Second, there are many useful books and free Wi-Fi, so I can find information easily. Also, seeing other people studying motivates me. For these reasons, I think studying at a library is more effective.",
+   "points": [
+    "입장 한 문장 → 이유 2개(First, Second) → 예시 → 마무리",
+    "집과 비교하는 문장 넣기",
+    "30초를 거의 다 쓰기",
+    "Because로 문장을 따로 시작하지 않기"
+   ]
   },
   {
    "key": "q08",
@@ -77,7 +126,13 @@
    "ctx": "Hi, I saw an ad for the Riverside Business Workshop, and I have a few questions.",
    "q": "Where will the workshop be held, and what time does it start?",
    "prep": 3,
-   "ans": 15
+   "ans": 15,
+   "sample": "The workshop will be held at Hotel Lumen, in Room 3B, on Saturday, January 10. It starts at 9 o'clock with registration and breakfast.",
+   "points": [
+    "장소(Hotel Lumen, Room 3B)와 날짜",
+    "시작 시간 9시와 첫 순서(registration and breakfast)",
+    "표에 있는 정보만 정확하게"
+   ]
   },
   {
    "key": "q09",
@@ -86,7 +141,13 @@
    "dir": "일정표를 보고 답하세요.",
    "q": "I heard there is a panel discussion about customer service trends in the afternoon. I am really looking forward to it. That is right, isn't it?",
    "prep": 3,
-   "ans": 15
+   "ans": 15,
+   "sample": "I'm sorry, but I'm afraid that's not correct. The panel discussion on customer service trends, which was scheduled from 12:30 to 1:30, has been canceled. Instead, you can attend the workshop on managing small budgets at 1:30.",
+   "points": [
+    "잘못 알고 있다고 정중하게 알리기 (I'm afraid ~)",
+    "취소됐다는 사실과 원래 시간",
+    "대안 제시 (Instead, ~)"
+   ]
   },
   {
    "key": "q10",
@@ -96,7 +157,14 @@
    "q": "Could you tell me about all the sessions that are scheduled in the morning?",
    "twice": true,
    "prep": 3,
-   "ans": 30
+   "ans": 30,
+   "sample": "Sure. There are three sessions in the morning. First, from 9:30 to 10:30, there is a keynote speech, 'Building a Strong Online Brand,' by Dana Lee, the CEO of Brightway Media. After that, from 10:30 to 11:30, Kevin Park will lead a workshop on social media advertising. Then, lunch is provided from 11:30 to 12:30, and it's included in the fee. Before the sessions, registration and breakfast start at 9.",
+   "points": [
+    "오전 세션 개수를 먼저 말하기",
+    "시간 순서대로 First, After that, Then",
+    "각 세션의 시간, 제목, 발표자",
+    "점심 포함 같은 추가 정보로 마무리"
+   ]
   },
   {
    "key": "q11",
@@ -105,7 +173,14 @@
    "dir": "의견과 이유, 예시를 들어 답하세요.",
    "q": "Some people think that companies should allow employees to work from home several days a week. Do you agree or disagree? Give specific reasons and examples to support your opinion.",
    "prep": 45,
-   "ans": 60
+   "ans": 60,
+   "sample": "I agree that companies should allow employees to work from home several days a week. First, employees can save a lot of time and money on commuting. For example, my commute takes more than an hour each way, so if I work from home, I can use that time to rest or to study English. Second, many people can focus better at home because there are fewer interruptions than in the office. Of course, face-to-face meetings are still important, so working from home two or three days a week is a good balance. For these reasons, I believe working from home several days a week is a good policy.",
+   "points": [
+    "첫 문장에 입장 분명히 (I agree that ~)",
+    "이유 2개 + 자기 경험 예시 하나",
+    "반대쪽 의견 짧게 인정하고 균형 잡기",
+    "마무리 문장으로 입장 다시 말하기, 60초 거의 다 쓰기"
+   ]
   }
  ],
  "info": {

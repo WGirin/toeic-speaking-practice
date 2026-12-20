@@ -83,7 +83,11 @@ function renderLists() {
   $('from').innerHTML = '<option value="">문항 골라서 시작</option>' + SET.items.map((it, i) => `<option value="${i}">${esc(it.title)}부터</option>`).join('');
   $('rlist').innerHTML = SET.items.map((it, i) => {
     const r = recs[it.key];
-    return `<li><div style="flex:1 1 220px"><div>${esc(it.title)}</div><div class="tag">${esc(fname(it, r))}</div>${r ? `<audio controls preload="none" src="${URL.createObjectURL(r)}"></audio>` : ''}</div>
+    const g = RESULT && RESULT.items && RESULT.items[it.key];
+    const showAns = (r || isPast() || g) && (it.sample || (it.points && it.points.length));
+    return `<li><div style="flex:1 1 220px"><div>${esc(it.title)}${g ? ` <b>· ${esc(g.score)}/${esc(g.max || (it.key === 'q11' ? 5 : 3))}점</b>` : ''}</div><div class="tag">${esc(fname(it, r))}</div>${r ? `<audio controls preload="none" src="${URL.createObjectURL(r)}"></audio>` : ''}
+      ${g && g.feedback ? `<div class="fb">${esc(g.feedback)}</div>` : ''}${g && g.transcript ? `<div class="tx">내 답: “${esc(g.transcript)}”</div>` : ''}
+      ${showAns ? `<details class="ans"><summary>모범 답안과 채점 포인트</summary>${it.sample ? `<p>${esc(it.sample)}</p>` : ''}${it.points && it.points.length ? `<ul>${it.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</details>` : ''}</div>
       <div class="row">${r ? '<span class="st ok">녹음됨</span>' : '<span class="st">녹음 없음</span>'}<button class="sec" data-redo="${i}">${r ? '다시 풀기' : '풀기'}</button></div></li>`;
   }).join('');
 }
@@ -284,6 +288,113 @@ function renderGrass() {
   const g = $('grass').parentElement; g.scrollLeft = g.scrollWidth;
 }
 
+
+// ---------- 채점 결과 잠금 (비밀번호는 이 휴대폰 밖으로 나가지 않음) ----------
+// 키 쌍(ECDH P-256)을 휴대폰에서 만들고, 개인키는 비밀번호(PBKDF2)로 잠가 보관.
+// 채점 쪽은 공개키로만 결과를 잠가(results/YYYYMMDD.enc.json) 올리므로, 비밀번호 없이는 아무도 못 읽음.
+const KEYSTORE = 'toeic-key-v1', ENC = new TextEncoder(), DEC = new TextDecoder();
+const b64 = buf => { let s = ''; for (const c of new Uint8Array(buf)) s += String.fromCharCode(c); return btoa(s); };
+const ub64 = s => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+let RESULT = null, privKey = null;
+const isPast = () => !!(INDEX && SET && INDEX.latest !== SET.id);
+const readKeyRec = () => { try { return JSON.parse(localStorage.getItem(KEYSTORE) || 'null'); } catch { return null; } };
+async function pwKey(pw, salt) {
+  const base = await crypto.subtle.importKey('raw', ENC.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+async function createKeys(pw) {
+  const kp = await crypto.subtle.generateKey({name: 'ECDH', namedCurve: 'P-256'}, true, ['deriveBits']);
+  const pub = await crypto.subtle.exportKey('raw', kp.publicKey), pk = await crypto.subtle.exportKey('pkcs8', kp.privateKey);
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await pwKey(pw, salt), pk);
+  const rec = {v: 1, pub: b64(pub), salt: b64(salt), iv: b64(iv), ct: b64(ct)};
+  localStorage.setItem(KEYSTORE, JSON.stringify(rec));
+  return rec;
+}
+async function unlockKey(pw, rec, keep) {
+  rec = rec || readKeyRec();
+  const pk = await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(rec.iv)}, await pwKey(pw, ub64(rec.salt)), ub64(rec.ct));
+  privKey = await crypto.subtle.importKey('pkcs8', pk, {name: 'ECDH', namedCurve: 'P-256'}, false, ['deriveBits']);
+  if (keep) await putRec('__privkey__', privKey);
+}
+async function decryptEnvelope(env) {
+  const epk = await crypto.subtle.importKey('raw', ub64(env.epk), {name: 'ECDH', namedCurve: 'P-256'}, false, []);
+  const bits = await crypto.subtle.deriveBits({name: 'ECDH', public: epk}, privKey, 256);
+  const hk = await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+  const aes = await crypto.subtle.deriveKey({name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: ENC.encode('toeic-results-v1')}, hk, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  return JSON.parse(DEC.decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(env.iv)}, aes, ub64(env.ct))));
+}
+const pubText = rec => 'toeic-pub-v1:' + rec.pub;
+const backupText = rec => 'toeic-key-v1:' + btoa(JSON.stringify(rec));
+async function copy(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); resNote(okMsg); }
+  catch { resNote('복사하지 못했어요. 아래 글을 길게 눌러 복사해 주세요.'); $('resBody').insertAdjacentHTML('beforeend', `<textarea readonly>${esc(text)}</textarea>`); }
+}
+const resNote = t => { $('resBody').querySelector('.msg')?.remove(); $('resBody').insertAdjacentHTML('beforeend', `<div class="msg">${esc(t)}</div>`); };
+
+async function loadResult() {
+  RESULT = null;
+  if (!SET || !privKey) return;
+  try {
+    const r = await fetch(`results/${encodeURIComponent(SET.id)}.enc.json`, {cache: 'no-cache'});
+    if (r.ok) RESULT = await decryptEnvelope(await r.json());
+  } catch (e) { RESULT = {error: true}; }
+}
+function renderRes() {
+  const rec = readKeyRec(), B = $('resBody');
+  if (!rec) {
+    B.innerHTML = `<p class="hint">점수와 내 답 받아쓰기는 비밀번호로 잠가서 저장해요. 먼저 이 휴대폰에서 쓸 비밀번호를 정해 주세요. 비밀번호는 Claude에게도 보내지 않고, 잊으면 결과를 다시 열 수 없어요.</p>
+      <div class="stack"><input type="password" id="pw1" autocomplete="new-password" placeholder="새 비밀번호 (8자 이상)"><input type="password" id="pw2" autocomplete="new-password" placeholder="비밀번호 다시 입력"><button id="mkKey">잠금 만들기</button></div>
+      <details class="ans"><summary>다른 휴대폰에서 만든 잠금 가져오기</summary><div class="stack"><textarea id="bk" placeholder="백업 코드 붙여 넣기"></textarea><input type="password" id="pw3" autocomplete="current-password" placeholder="그때 정한 비밀번호"><button class="sec" id="restore">가져오기</button></div></details>`;
+    return;
+  }
+  if (!privKey) {
+    B.innerHTML = `<p class="hint">비밀번호를 넣으면 이 세트의 점수와 피드백을 볼 수 있어요.</p>
+      <div class="stack"><input type="password" id="pwU" autocomplete="current-password" placeholder="비밀번호"><label class="hint"><input type="checkbox" id="keep" checked> 이 휴대폰에서는 계속 열어 두기</label><button id="unlock">잠금 풀기</button></div>
+      <div class="row" style="margin-top:8px"><button class="sec" id="cpPub">공개키 복사</button><button class="sec" id="cpBk">백업 코드 복사</button></div>`;
+    return;
+  }
+  let h = '';
+  if (!RESULT) h = `<p class="hint">${esc(SET ? SET.date : '')} 세트는 아직 채점 결과가 없어요. 녹음을 드라이브에 올리고 Claude 채널에 "올렸어"라고 보내면, 채점이 끝난 뒤 여기에 보여요.</p>`;
+  else if (RESULT.error) h = '<p class="msg err">결과를 열지 못했어요. 이 휴대폰의 잠금과 다른 공개키로 잠긴 결과일 수 있어요.</p>';
+  else {
+    h = `<div class="res-head">예상 ${esc(RESULT.score_low)}~${esc(RESULT.score_high)}점 · 레벨 ${esc(RESULT.level)}</div><div class="tag">${esc(RESULT.basis || '')}</div>`;
+    if (RESULT.summary) h += `<p class="fb">${esc(RESULT.summary)}</p>`;
+    if (RESULT.pronunciation) h += `<p class="fb"><b>발음</b> ${esc(RESULT.pronunciation)}</p>`;
+    if (RESULT.fluency) h += `<p class="fb"><b>유창성</b> ${esc(RESULT.fluency)}</p>`;
+    h += '<p class="hint">문항별 점수와 피드백은 아래 "녹음 확인과 제출"에 함께 보여요.</p>';
+  }
+  h += `<div class="row" style="margin-top:8px"><button class="sec" id="cpPub">공개키 복사</button><button class="sec" id="cpBk">백업 코드 복사</button><button class="sec" id="lock">잠그기</button></div>`;
+  B.innerHTML = h;
+}
+async function refreshResult() { await loadResult(); renderRes(); renderLists(); }
+document.addEventListener('click', async e => {
+  const id = e.target.id;
+  if (id === 'mkKey') {
+    const a = $('pw1').value, b = $('pw2').value;
+    if (a.length < 8) return resNote('비밀번호는 8자 이상으로 정해 주세요.');
+    if (a !== b) return resNote('두 비밀번호가 달라요.');
+    e.target.disabled = true;
+    const rec = await createKeys(a); await unlockKey(a, rec, true);
+    renderRes();
+    resNote('잠금을 만들었어요. "공개키 복사"를 눌러 Claude 토익스피킹 채널에 붙여 넣어 주세요. "백업 코드"도 따로 보관해 두면 휴대폰을 바꿔도 결과를 열 수 있어요.');
+  } else if (id === 'unlock') {
+    try { await unlockKey($('pwU').value, null, $('keep').checked); await refreshResult(); }
+    catch { resNote('비밀번호가 맞지 않아요.'); }
+  } else if (id === 'restore') {
+    try {
+      const rec = JSON.parse(atob($('bk').value.trim().replace(/^toeic-key-v1:/, '')));
+      await unlockKey($('pw3').value, rec, true);
+      localStorage.setItem(KEYSTORE, JSON.stringify(rec)); await refreshResult();
+    } catch { resNote('백업 코드나 비밀번호가 맞지 않아요.'); }
+  } else if (id === 'cpPub') { copy(pubText(readKeyRec()), '공개키를 복사했어요. Claude 토익스피킹 채널에 붙여 넣어 주세요.'); }
+  else if (id === 'cpBk') { copy(backupText(readKeyRec()), '백업 코드를 복사했어요. 비밀번호와 따로, 안전한 곳에 보관해 주세요.'); }
+  else if (id === 'lock') { privKey = null; RESULT = null; await delRec('__privkey__'); renderRes(); renderLists(); }
+});
+async function restoreKept() {
+  try { const k = await tx('readonly', st => st.get('__privkey__')); if (k) privKey = k; } catch {}
+}
+
 // ---------- 지난 문제 ----------
 let INDEX = null;
 async function renderPast() {
@@ -300,7 +411,7 @@ const getSet = id => setCache[id] || (setCache[id] = fetch(`sets/${encodeURIComp
 async function loadSet(id) {
   const s = await getSet(id);
   SET = Object.assign({}, s, {id: s.id || id});
-  await loadRecs(); renderLists(); renderPast();
+  await loadRecs(); await loadResult(); renderLists(); renderPast(); renderRes();
 }
 document.addEventListener('click', e => {
   const id = e.target.dataset && e.target.dataset.open;
@@ -312,6 +423,7 @@ document.addEventListener('click', e => {
 (async () => {
   try {
     INDEX = await (await fetch('sets/index.json', {cache: 'no-cache'})).json();
+    await restoreKept();
     await loadSet(INDEX.latest);
   } catch (e) { $('sub').textContent = '문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; renderGrass(); return; }
   renderGrass();

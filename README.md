@@ -14,3 +14,13 @@
  "info":{"title":"...","sub":"...","rows":[{"t":"9:00 – 9:30","d":"..."}]}}
 ```
 `part`: 1 읽기(passage), 2 사진(scene 또는 sceneText), 3 질문(q, Q5에 ctx), 4 정보(q, Q8에 read:45와 ctx, Q10에 twice:true), 5 의견(q).
+
+### 모범 답안과 채점 포인트
+각 문항에 `sample`(모범 답안 문자열)과 `points`(채점 포인트 문자열 배열)를 넣을 수 있어요. 앱은 그 문항을 녹음한 뒤나 지난 세트를 열었을 때만 보여 줘요.
+
+## 채점 결과 (암호화)
+`results/YYYYMMDD.enc.json`은 앱에서 만든 공개키로 잠근 결과예요(ECDH P-256 + HKDF-SHA256 + AES-256-GCM).
+개인키는 사용자가 정한 비밀번호로 잠겨 휴대폰에만 있어서, 저장소의 결과 파일은 비밀번호 없이는 읽을 수 없어요.
+```json
+{"v":1,"alg":"ECDH-P256+HKDF-SHA256+AES-256-GCM","set":"20261220","epk":"<base64>","iv":"<base64>","ct":"<base64>"}
+```
