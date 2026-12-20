@@ -7,6 +7,7 @@ let SET = null, recs = {}, stream = null, abort = null, skipNow = null, actx = n
 // ---------- 저장 (IndexedDB) ----------
 const DBN = 'toeic-speaking', ST = 'recs';
 const idb = new Promise((res, rej) => { try { const r = indexedDB.open(DBN, 1); r.onupgradeneeded = () => r.result.createObjectStore(ST); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+idb.catch(() => {});
 const tx = (mode, fn) => idb.then(db => new Promise((res, rej) => { const t = db.transaction(ST, mode); const out = fn(t.objectStore(ST)); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); }));
 const putRec = (k, v) => tx('readwrite', s => s.put(v, k)).catch(() => {});
 const delRec = k => tx('readwrite', s => s.delete(k)).catch(() => {});
@@ -149,6 +150,7 @@ async function recordWindow(it, sig) {
   if (chunks.length && !sig.aborted) {
     const blob = new Blob(chunks, {type: (rec.mimeType || type || 'audio/webm').split(';')[0]});
     recs[it.key] = blob; await putRec(SET.id + '/' + it.key, blob);
+    logAct(it.key);
   }
 }
 
@@ -177,10 +179,11 @@ async function runFrom(start, only) {
   }
   try { speechSynthesis.cancel(); } catch {}
   $('run').style.display = 'none'; $('home').style.display = 'block';
-  renderLists(); $('review').scrollIntoView({behavior: 'smooth'});
+  renderLists(); renderGrass(); $('review').scrollIntoView({behavior: 'smooth'});
 }
 
 async function begin(i, only) {
+  if (!SET) return;
   beep();
   if (!stream) {
     try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
@@ -228,14 +231,89 @@ $('install').onclick = async () => { if (!deferred) return; deferred.prompt(); a
 if (!matchMedia('(display-mode: standalone)').matches) $('installCard').style.display = 'block';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+
+// ---------- 연습 기록 (이 휴대폰에만 저장) ----------
+const ACT = 'toeic-activity-v1';
+const pad2 = n => String(n).padStart(2, '0');
+const dstr = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const readAct = () => { try { return JSON.parse(localStorage.getItem(ACT) || '{}'); } catch { return {}; } };
+function logAct(key) {
+  const a = readAct(), day = dstr(new Date());
+  const d = a[day] = a[day] || {};
+  const e = d[SET.id] = d[SET.id] || {keys: [], total: SET.items.length};
+  if (!e.keys.includes(key)) e.keys.push(key);
+  e.total = SET.items.length;
+  try { localStorage.setItem(ACT, JSON.stringify(a)); } catch {}
+}
+function dayLevel(a, day) {
+  const d = a[day]; if (!d) return 0;
+  let lv = 0;
+  for (const e of Object.values(d)) {
+    if (!e || !e.keys || !e.keys.length) continue;
+    const full = e.keys.length >= e.total;
+    lv = Math.max(lv, full ? (e.total >= 11 ? 3 : 2) : 1);
+  }
+  return lv;
+}
+function renderGrass() {
+  const a = readAct(), today = new Date(); today.setHours(0, 0, 0, 0);
+  const WEEKS = 18;
+  const start = new Date(today); start.setDate(start.getDate() - today.getDay() - (WEEKS - 1) * 7);
+  let cells = '', months = '', lastM = -1;
+  for (let w = 0; w < WEEKS; w++) {
+    const wk = new Date(start); wk.setDate(start.getDate() + w * 7);
+    const m = wk.getMonth();
+    months += `<span>${m !== lastM ? (m + 1) + '월' : ''}</span>`; lastM = m;
+    for (let d = 0; d < 7; d++) {
+      const day = new Date(wk); day.setDate(wk.getDate() + d);
+      if (day > today) { cells += '<i class="pad"></i>'; continue; }
+      const ds = dstr(day), lv = dayLevel(a, ds);
+      cells += `<i class="g${lv}${ds === dstr(today) ? ' today' : ''}" title="${ds}"></i>`;
+    }
+  }
+  $('grass').innerHTML = cells; $('months').innerHTML = months;
+  // 연속 일수: 오늘 다 했으면 오늘부터, 아니면 어제부터 거꾸로
+  let streak = 0; const cur = new Date(today);
+  if (dayLevel(a, dstr(cur)) < 2) cur.setDate(cur.getDate() - 1);
+  while (dayLevel(a, dstr(cur)) >= 2) { streak++; cur.setDate(cur.getDate() - 1); }
+  let month = 0; const md = new Date(today.getFullYear(), today.getMonth(), 1);
+  while (md <= today) { if (dayLevel(a, dstr(md)) >= 2) month++; md.setDate(md.getDate() + 1); }
+  $('streak').textContent = streak; $('monthDone').textContent = month;
+  const tl = dayLevel(a, dstr(today));
+  $('todayHint').textContent = tl >= 2 ? '오늘 연습을 마쳤어요.' : tl === 1 ? '오늘 일부 문항을 녹음했어요. 남은 문항까지 하면 진하게 칠해져요.' : '오늘은 아직 연습 전이에요. 기록은 이 휴대폰에만 저장돼요.';
+  const g = $('grass').parentElement; g.scrollLeft = g.scrollWidth;
+}
+
+// ---------- 지난 문제 ----------
+let INDEX = null;
+async function renderPast() {
+  const ids = (INDEX && (INDEX.sets && INDEX.sets.length ? INDEX.sets : [INDEX.latest])) || [];
+  const sorted = [...new Set(ids)].filter(Boolean).sort().reverse();
+  $('plist').innerHTML = sorted.map(id => `<li data-set="${esc(id)}" class="${SET && SET.id === id ? 'cur' : ''}"><span>${esc(id.slice(0, 4) + '-' + id.slice(4, 6) + '-' + id.slice(6, 8))} <span class="tag" data-n="${esc(id)}"></span></span>
+    <button class="sec" data-open="${esc(id)}">${SET && SET.id === id ? '지금 세트' : '이 세트 풀기'}</button></li>`).join('') || '<li class="hint">아직 지난 문제가 없어요.</li>';
+  for (const id of sorted) {
+    getSet(id).then(s => { const t = [...document.querySelectorAll('[data-n]')].find(x => x.dataset.n === id); if (t) t.textContent = s.items.length === 11 ? '11문항 실전' : `유형별 ${s.items.length}문항`; }).catch(() => {});
+  }
+}
+const setCache = {};
+const getSet = id => setCache[id] || (setCache[id] = fetch(`sets/${encodeURIComponent(id)}.json`, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+async function loadSet(id) {
+  const s = await getSet(id);
+  SET = Object.assign({}, s, {id: s.id || id});
+  await loadRecs(); renderLists(); renderPast();
+}
+document.addEventListener('click', e => {
+  const id = e.target.dataset && e.target.dataset.open;
+  if (!id || (SET && SET.id === id)) return;
+  loadSet(id).then(() => { scrollTo({top: 0, behavior: 'smooth'}); }).catch(() => msg('그 세트를 불러오지 못했어요.', true));
+});
+
 // ---------- 문제 세트 ----------
 (async () => {
   try {
-    const idx = await (await fetch('sets/index.json', {cache: 'no-cache'})).json();
-    const id = idx.latest;
-    SET = await (await fetch(`sets/${encodeURIComponent(id)}.json`, {cache: 'no-cache'})).json();
-    SET.id = SET.id || id;
-  } catch (e) { $('sub').textContent = '문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; return; }
-  await loadRecs(); renderLists();
+    INDEX = await (await fetch('sets/index.json', {cache: 'no-cache'})).json();
+    await loadSet(INDEX.latest);
+  } catch (e) { $('sub').textContent = '문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; renderGrass(); return; }
+  renderGrass();
 })();
 }

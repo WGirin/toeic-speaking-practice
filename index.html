@@ -18,6 +18,15 @@
 </div></header>
 <main>
   <section id="home">
+    <div class="card" id="streakCard">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <div class="pname">연습 기록</div>
+        <div class="stats"><span><b id="streak">0</b>일 연속</span><span>이번 달 <b id="monthDone">0</b>일</span></div>
+      </div>
+      <div class="grass-wrap"><div class="months" id="months"></div><div class="grass" id="grass" role="img" aria-label="최근 연습한 날"></div></div>
+      <div class="legend"><span>안 함</span><i class="g0"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><span>11문항 완료</span></div>
+      <p class="hint" id="todayHint"></p>
+    </div>
     <div class="card">
       <ul class="list" id="qlist"></ul>
       <div class="row" style="margin-top:12px">
@@ -36,6 +45,11 @@
         <button class="sec" id="clear">이 세트 녹음 지우기</button>
       </div>
       <div id="smsg"></div>
+    </div>
+    <div class="card" id="pastCard">
+      <div class="pname">지난 문제</div>
+      <p class="hint">날짜를 고르면 그 세트를 다시 풀 수 있어요. 다시 푼 날도 오늘 기록으로 칠해져요.</p>
+      <ul class="list" id="plist"></ul>
     </div>
     <div class="card" id="installCard" style="display:none">
       <div class="pname">홈 화면에 앱으로 추가</div>
