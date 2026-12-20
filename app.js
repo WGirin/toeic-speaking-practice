@@ -77,7 +77,7 @@ function bodyHTML(it, phase) {
 
 
 function renderLists() {
-  $('sub').textContent = `${SET.date} 세트 · ${SET.items.length}문항 · 실제 시험 시간 그대로`;
+  $('sub').textContent = `${SET.date} · ${SET.items.length === 11 ? '11문항 실전 모의고사' : `유형별 대표 ${SET.items.length}문항`} · 실제 시험 시간 그대로`;
   $('qlist').innerHTML = SET.items.map(it => `<li><span>${esc(it.title)}</span><span class="tag">준비 ${it.read ? it.read + '초 읽기 + ' : ''}${it.prep}초 · 답변 ${it.ans}초</span></li>`).join('');
   $('from').innerHTML = '<option value="">문항 골라서 시작</option>' + SET.items.map((it, i) => `<option value="${i}">${esc(it.title)}부터</option>`).join('');
   $('rlist').innerHTML = SET.items.map((it, i) => {
