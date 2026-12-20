@@ -1,2 +1,15 @@
-# toeic-speaking-practice
-TOEIC Speaking practice web app (home-screen app with timer, question audio and recording)
+# 토익스피킹 연습 (TOEIC Speaking practice)
+
+휴대폰 홈 화면에 추가해 쓰는 연습 앱입니다. 실제 토익스피킹 11문항(Q1~Q11) 형식과 시간으로 문제를 보여 주고, 질문을 읽어 주며, 답변 시간에 휴대폰 마이크로 자동 녹음합니다. 녹음은 기기 안(IndexedDB)에만 저장되고, "녹음 보내기"로 원하는 앱(예: Google Drive)에 직접 올립니다.
+
+- 문제 세트: `sets/YYYYMMDD.json`, 최신 세트는 `sets/index.json`의 `latest`
+- 녹음 파일 이름: `MMDD_q01.webm` ~ `MMDD_q11.webm`
+- 시간: Q1-2 준비 45/답변 45초, Q3-4 45/30초, Q5-7 질문 후 3초/15·15·30초, Q8-10 정보 45초 + 3초/15·15·30초(Q10 질문 두 번), Q11 45/60초
+
+## 세트 JSON 형식
+```json
+{"id":"20261220","date":"2026-12-20",
+ "items":[{"key":"q01","part":1,"title":"Q1 · 소리 내어 읽기","dir":"...","passage":"...","prep":45,"ans":45}, ...],
+ "info":{"title":"...","sub":"...","rows":[{"t":"9:00 – 9:30","d":"..."}]}}
+```
+`part`: 1 읽기(passage), 2 사진(scene 또는 sceneText), 3 질문(q, Q5에 ctx), 4 정보(q, Q8에 read:45와 ctx, Q10에 twice:true), 5 의견(q).

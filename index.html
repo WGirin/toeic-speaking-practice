@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토익스피킹 연습</title>
+<meta name="description" content="토익스피킹 11문항을 실제 시험 시간대로 풀고, 답변을 휴대폰에서 바로 녹음하는 연습 앱">
+<meta name="theme-color" content="#12443b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><div class="in">
+  <h1>토익스피킹 연습</h1>
+  <p id="sub">오늘의 문제를 불러오는 중이에요.</p>
+</div></header>
+<main>
+  <section id="home">
+    <div class="card">
+      <ul class="list" id="qlist"></ul>
+      <div class="row" style="margin-top:12px">
+        <button id="start">처음부터 시작</button>
+        <select id="from" aria-label="시작할 문항"></select>
+      </div>
+      <p class="hint" id="modeHint">시작하면 마이크 사용을 한 번 허용해 주세요. 질문을 읽어 주고, 답변 시간이 되면 삐 소리와 함께 자동으로 녹음해요.</p>
+    </div>
+    <div class="card" id="review">
+      <div class="pname">녹음 확인과 제출</div>
+      <p class="hint">녹음은 이 휴대폰에만 저장돼요. 다 풀었으면 "녹음 보내기"로 한 번에 드라이브에 올리고, Claude 토익스피킹 채널에 "올렸어"라고 보내 주세요.</p>
+      <ul class="list" id="rlist"></ul>
+      <div class="row" style="margin-top:12px">
+        <button id="share">녹음 보내기</button>
+        <button class="sec" id="dl">파일로 저장</button>
+        <button class="sec" id="clear">이 세트 녹음 지우기</button>
+      </div>
+      <div id="smsg"></div>
+    </div>
+    <div class="card" id="installCard" style="display:none">
+      <div class="pname">홈 화면에 앱으로 추가</div>
+      <p class="hint">크롬 메뉴(⋮)에서 "홈 화면에 추가" 또는 "앱 설치"를 누르면 앱처럼 열 수 있어요.</p>
+      <button class="sec" id="install" style="display:none">지금 설치</button>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="card stage">
+      <div class="row" style="justify-content:space-between">
+        <div><div class="tag" id="rTitle"></div><div class="pname" id="rDir"></div></div>
+        <div class="row"><button class="sec" id="skip">다음 단계</button><button class="sec" id="stop">그만</button></div>
+      </div>
+      <div class="phase">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num" id="num">–</div></div>
+        <div class="pname"><span id="pName">준비</span><small id="pSub"></small></div>
+      </div>
+      <div id="recArea"></div>
+      <div id="rBody"></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

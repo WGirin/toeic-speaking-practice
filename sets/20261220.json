@@ -1,0 +1,141 @@
+{
+ "id": "20261220",
+ "date": "2026-12-20",
+ "items": [
+  {
+   "key": "q01",
+   "part": 1,
+   "title": "Q1 · 소리 내어 읽기",
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "passage": "Attention, shoppers. Thank you for visiting Greenfield Market. This weekend only, all fresh fruits, vegetables, and baked goods are twenty percent off. In addition, customers who spend more than fifty dollars will receive a free reusable shopping bag. Our café on the second floor is also offering complimentary coffee samples until noon. We appreciate your business and hope you enjoy your visit.",
+   "prep": 45,
+   "ans": 45
+  },
+  {
+   "key": "q02",
+   "part": 1,
+   "title": "Q2 · 소리 내어 읽기",
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "passage": "Welcome to Business Today, the program that brings you the latest news from the worlds of finance, technology, and marketing. I'm your host, Laura Chen. On today's show, we'll talk with the founder of a successful online bookstore, share some practical tips for managing your monthly budget, and hear from listeners about their favorite productivity apps. So stay tuned, and let's get started.",
+   "prep": 45,
+   "ans": 45
+  },
+  {
+   "key": "q03",
+   "part": 2,
+   "title": "Q3 · 사진 묘사하기",
+   "dir": "사진을 가능한 한 자세히 묘사하세요.",
+   "scene": "cafe",
+   "sceneText": "카페 안. 계산대 뒤에서 바리스타가 커피를 만들고, 손님 한 명이 줄을 서 있어요. 창가 테이블에서는 두 사람이 노트북을 펴 놓고 이야기하고, 창밖과 선반에 화분이 있어요.",
+   "prep": 45,
+   "ans": 30
+  },
+  {
+   "key": "q04",
+   "part": 2,
+   "title": "Q4 · 사진 묘사하기",
+   "dir": "사진을 가능한 한 자세히 묘사하세요.",
+   "scene": "street",
+   "sceneText": "길거리. 과일 가게 차양 아래에서 상인이 과일을 진열하고, 버스 정류장에서 남자가 신문을 읽으며 기다려요. 자전거를 탄 여자가 지나가고, 뒤로 건물과 가로수가 있어요.",
+   "prep": 45,
+   "ans": 30
+  },
+  {
+   "key": "q05",
+   "part": 3,
+   "title": "Q5 · 질문에 답하기",
+   "dir": "질문에 답하세요.",
+   "ctx": "Imagine that a marketing firm is doing research in your country. You have agreed to participate in a telephone interview about public libraries.",
+   "q": "When was the last time you went to a library, and what did you do there?",
+   "prep": 3,
+   "ans": 15
+  },
+  {
+   "key": "q06",
+   "part": 3,
+   "title": "Q6 · 질문에 답하기",
+   "dir": "질문에 답하세요.",
+   "q": "Do you prefer to read books borrowed from a library or to buy your own books? Why?",
+   "prep": 3,
+   "ans": 15
+  },
+  {
+   "key": "q07",
+   "part": 3,
+   "title": "Q7 · 질문에 답하기",
+   "dir": "질문에 답하세요.",
+   "q": "What are some advantages of studying at a library instead of at home?",
+   "prep": 3,
+   "ans": 30
+  },
+  {
+   "key": "q08",
+   "part": 4,
+   "title": "Q8 · 제공된 정보로 답하기",
+   "dir": "일정표를 읽고 전화 문의에 답하세요.",
+   "read": 45,
+   "ctx": "Hi, I saw an ad for the Riverside Business Workshop, and I have a few questions.",
+   "q": "Where will the workshop be held, and what time does it start?",
+   "prep": 3,
+   "ans": 15
+  },
+  {
+   "key": "q09",
+   "part": 4,
+   "title": "Q9 · 제공된 정보로 답하기",
+   "dir": "일정표를 보고 답하세요.",
+   "q": "I heard there is a panel discussion about customer service trends in the afternoon. I am really looking forward to it. That is right, isn't it?",
+   "prep": 3,
+   "ans": 15
+  },
+  {
+   "key": "q10",
+   "part": 4,
+   "title": "Q10 · 제공된 정보로 답하기",
+   "dir": "일정표를 보고 답하세요. 질문은 두 번 읽어 줘요.",
+   "q": "Could you tell me about all the sessions that are scheduled in the morning?",
+   "twice": true,
+   "prep": 3,
+   "ans": 30
+  },
+  {
+   "key": "q11",
+   "part": 5,
+   "title": "Q11 · 의견 제시하기",
+   "dir": "의견과 이유, 예시를 들어 답하세요.",
+   "q": "Some people think that companies should allow employees to work from home several days a week. Do you agree or disagree? Give specific reasons and examples to support your opinion.",
+   "prep": 45,
+   "ans": 60
+  }
+ ],
+ "info": {
+  "title": "Riverside Business Workshop",
+  "sub": "Saturday, January 10 · Hotel Lumen, Room 3B · Fee: $80 ($60 if registered before January 3)",
+  "rows": [
+   {
+    "t": "9:00 – 9:30",
+    "d": "Registration & breakfast"
+   },
+   {
+    "t": "9:30 – 10:30",
+    "d": "Keynote: Building a Strong Online Brand — Dana Lee, CEO, Brightway Media"
+   },
+   {
+    "t": "10:30 – 11:30",
+    "d": "Workshop: Social Media Advertising — Kevin Park"
+   },
+   {
+    "t": "11:30 – 12:30",
+    "d": "Lunch (included)"
+   },
+   {
+    "t": "12:30 – 1:30",
+    "d": "Panel: Customer Service Trends — CANCELED"
+   },
+   {
+    "t": "1:30 – 2:30",
+    "d": "Workshop: Managing Small Budgets — Sophia Ruiz"
+   }
+  ]
+ }
+}
