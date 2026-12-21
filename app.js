@@ -72,7 +72,9 @@ function bodyHTML(it, phase) {
   if (it.part === 2 && it.scene) h += `<details><summary>장면 설명 보기</summary><p class="hint">${esc(it.sceneText)}</p></details>`;
   if (it.part === 4) h += infoHTML();
   if (it.ctx && it.part === 3) h += `<p class="hint">${esc(it.ctx)}</p>`;
-  if (it.q && !(it.part === 4 && phase === 'read')) h += `<div class="qtext">${esc(it.q)}</div>`;
+  // 실제 시험처럼 Q8-10 질문은 소리로만 들려주고 글은 답변 뒤(복습)에만 보여 줘요
+  if (it.q && it.part !== 4) h += `<div class="qtext">${esc(it.q)}</div>`;
+  if (it.part === 4 && phase === 'listen') h += `<p class="hint">질문은 소리로만 들려줘요. 일정표를 보고 답하세요.</p>`;
   return h;
 }
 
@@ -86,6 +88,7 @@ function renderLists() {
     const g = RESULT && RESULT.items && RESULT.items[it.key];
     const showAns = (r || isPast() || g) && (it.sample || (it.points && it.points.length));
     return `<li><div style="flex:1 1 220px"><div>${esc(it.title)}${g ? ` <b>· ${esc(g.score)}/${esc(g.max || (it.key === 'q11' ? 5 : 3))}점</b>` : ''}</div><div class="tag">${esc(fname(it, r))}</div>${r ? `<audio controls preload="none" src="${URL.createObjectURL(r)}"></audio>` : ''}
+      ${(r || isPast()) && it.q ? `<div class="tx">질문: ${esc(it.q)}</div>` : ''}
       ${g && g.feedback ? `<div class="fb">${esc(g.feedback)}</div>` : ''}${g && g.transcript ? `<div class="tx">내 답: “${esc(g.transcript)}”</div>` : ''}
       ${showAns ? `<details class="ans"><summary>모범 답안과 채점 포인트</summary>${it.sample ? `<p>${esc(it.sample)}</p>` : ''}${it.points && it.points.length ? `<ul>${it.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</details>` : ''}</div>
       <div class="row">${r ? '<span class="st ok">녹음됨</span>' : '<span class="st">녹음 없음</span>'}<button class="sec" data-redo="${i}">${r ? '다시 풀기' : '풀기'}</button></div></li>`;
@@ -104,19 +107,61 @@ function pickVoice() {
   try { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /en[-_]US/i.test(v.lang) && /google/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch {}
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text, sig) {
-  if (!text || sig.aborted) return Promise.resolve();
-  if (!('speechSynthesis' in window)) return wait(Math.max(3, text.split(/\s+/).length * 0.4), sig, '질문 읽기');
+// 안드로이드에서는 음성 엔진이 조용히 실패할 수 있어서, 말하기가 실제로 시작됐는지(onstart) 확인하고
+// 3초 안에 시작하지 않으면 '탭해서 듣기' 버튼을 보여 줘요(탭은 사용자 동작이라 대부분 그때는 재생돼요).
+function speakOnce(text) {
   return new Promise(res => {
+    if (!('speechSynthesis' in window)) return res('unsupported');
+    let started = false, done = false;
+    const fin = r => { if (!done) { done = true; clearTimeout(t1); clearTimeout(t2); res(r); } };
     try {
-      speechSynthesis.cancel();
+      speechSynthesis.cancel(); speechSynthesis.resume();
       const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.95; if (voice) u.voice = voice;
-      const guard = setTimeout(res, text.split(/\s+/).length * 700 + 4000);
-      u.onend = u.onerror = () => { clearTimeout(guard); res(); };
-      sig.addEventListener('abort', () => { speechSynthesis.cancel(); res(); }, {once: true});
-      skipNow = () => { speechSynthesis.cancel(); res(); };
+      u.onstart = () => { started = true; };
+      u.onend = () => fin(started ? 'ok' : 'silent');
+      u.onerror = e => fin('error:' + (e && e.error || ''));
+      var t1 = setTimeout(() => { if (!started) { speechSynthesis.cancel(); fin('silent'); } }, 3000);
+      var t2 = setTimeout(() => fin(started ? 'ok' : 'silent'), text.split(/\s+/).length * 800 + 8000);
       speechSynthesis.speak(u);
-    } catch { res(); }
+    } catch (e) { fin('error'); }
+  });
+}
+let ttsOk = null;  // 이번 실행에서 음성이 한 번이라도 나왔는지
+async function say(text, sig, opts = {}) {
+  if (!text || sig.aborted) return;
+  const area = $('recArea');
+  let stopRequested = false;
+  skipNow = () => { stopRequested = true; try { speechSynthesis.cancel(); } catch {} };
+  const r = await speakOnce(text);
+  if (r === 'ok' || stopRequested || sig.aborted) { if (r === 'ok') ttsOk = true; skipNow = null; return; }
+  // 음성이 안 나옴: 탭해서 듣기 / 글로 보고 계속
+  await new Promise(res => {
+    const show = msg => {
+      area.innerHTML = `<div class="msg err">${esc(msg)}</div><div class="row" style="margin-top:8px"><button id="ttsTap">▶ 탭해서 질문 듣기</button><button class="sec" id="ttsText">글로 보고 계속</button></div><div id="ttsShown" class="qtext"></div>`;
+      $('ttsTap').onclick = async () => {
+        $('ttsTap').disabled = true; $('ttsTap').textContent = '듣는 중…';
+        const r2 = await speakOnce(text);
+        if (r2 === 'ok') { ttsOk = true; area.innerHTML = ''; res(); }
+        else show('이 휴대폰에서는 영어 음성이 나오지 않아요. 아래 "음성 테스트" 안내를 확인하거나, 글로 보고 계속해 주세요.');
+      };
+      $('ttsText').onclick = () => { $('ttsShown').textContent = text; $('ttsText').textContent = '다 읽었어요, 계속'; $('ttsText').onclick = () => { area.innerHTML = ''; res(); }; };
+    };
+    show('질문 음성이 나오지 않았어요.');
+    skipNow = () => { area.innerHTML = ''; res(); };
+    sig.addEventListener('abort', () => { area.innerHTML = ''; res(); }, {once: true});
+  });
+  skipNow = null;
+}
+function soundTest() {
+  const vs = ('speechSynthesis' in window) ? speechSynthesis.getVoices() : [];
+  const en = vs.filter(v => /^en/i.test(v.lang));
+  const out = $('soundMsg');
+  out.className = 'msg'; out.textContent = '영어 문장을 읽어 볼게요…';
+  speakOnce('This is a sound test. If you can hear this, question audio is working.').then(r => {
+    out.className = 'msg' + (r === 'ok' ? '' : ' err');
+    out.textContent = r === 'ok'
+      ? `음성이 잘 나와요. (영어 음성 ${en.length}개, 쓰는 음성: ${voice ? voice.name : '기본'})`
+      : `음성이 나오지 않았어요(${r}). 영어 음성 ${en.length}개를 찾았어요. 휴대폰 설정 → 일반 → 텍스트 음성 변환(TTS)에서 기본 엔진을 Google로 바꾸고 영어(미국) 음성 데이터를 설치한 뒤, 미디어 볼륨을 올리고 다시 눌러 보세요.`;
   });
 }
 
@@ -140,6 +185,9 @@ function wait(sec, sig, label, sub) {
 
 async function recordWindow(it, sig) {
   const area = $('recArea');
+  // 답변 시간에만 마이크를 열어요(마이크가 열려 있으면 일부 휴대폰에서 질문 음성이 작아지거나 안 나와요)
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
+  catch (e) { area.innerHTML = '<div class="msg err">마이크를 열지 못했어요.</div>'; await wait(it.ans, sig, '답변', '말하세요'); return; }
   const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
   let rec, chunks = [];
   try { rec = new MediaRecorder(stream, type ? {mimeType: type} : undefined); } catch (e) { area.innerHTML = '<div class="msg err">녹음을 시작하지 못했어요.</div>'; await wait(it.ans, sig, '답변', '말하세요'); return; }
@@ -150,6 +198,8 @@ async function recordWindow(it, sig) {
   await wait(it.ans, sig, '답변', '말하세요');
   try { rec.stop(); } catch {}
   await stopped;
+  try { stream.getTracks().forEach(t => t.stop()); } catch {}
+  stream = null;
   area.innerHTML = '';
   if (chunks.length && !sig.aborted) {
     const blob = new Blob(chunks, {type: (rec.mimeType || type || 'audio/webm').split(';')[0]});
@@ -174,6 +224,7 @@ async function runFrom(start, only) {
       const intro = (it.part === 3 || it.part === 4) && it.ctx ? it.ctx + ' ' : '';
       await say(intro + it.q, sig);
       if (it.twice && !sig.aborted) await say(it.q, sig);
+      if (it.part === 4) $('rBody').innerHTML = bodyHTML(it, 'listen');
     }
     if (sig.aborted) break;
     await wait(it.prep, sig, '준비', it.part === 1 ? '소리 내지 말고 지문을 훑어보세요' : '답을 생각하세요');
@@ -189,8 +240,10 @@ async function runFrom(start, only) {
 async function begin(i, only) {
   if (!SET) return;
   beep();
-  if (!stream) {
-    try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
+  // 이 탭(사용자 동작) 안에서 음성 엔진을 깨워 둬요
+  try { pickVoice(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'en-US'; speechSynthesis.speak(u); } catch {}
+  {
+    try { const s0 = await navigator.mediaDevices.getUserMedia({audio: true}); s0.getTracks().forEach(t => t.stop()); }
     catch (e) {
       $('modeHint').textContent = '마이크를 쓸 수 없어요. 주소창 왼쪽 자물쇠 아이콘 → 권한에서 마이크를 허용한 뒤 다시 시작해 주세요.';
       $('modeHint').className = 'msg err'; return;
@@ -199,6 +252,7 @@ async function begin(i, only) {
   runFrom(i, only);
 }
 $('start').onclick = () => begin(0);
+$('soundTest').onclick = soundTest;
 $('from').onchange = e => { const v = e.target.value; e.target.value = ''; if (v !== '') begin(+v); };
 $('skip').onclick = () => { skipNow && skipNow(); };
 $('stop').onclick = () => { abort && abort.abort(); try { speechSynthesis.cancel(); } catch {} skipNow && skipNow(); };
