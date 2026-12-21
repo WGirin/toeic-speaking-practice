@@ -1,0 +1,124 @@
+{
+ "id": "20261221",
+ "date": "2026-12-21",
+ "items": [
+  {
+   "key": "q01",
+   "part": 1,
+   "title": "Q1 · 소리 내어 읽기",
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "prep": 45,
+   "ans": 45,
+   "passage": "Attention, shoppers! Welcome to Greenfield Market. This week only, we are offering special discounts on fresh fruit, vegetables, and dairy products. Customers who spend more than fifty dollars will receive a free reusable shopping bag. Also, don't forget to visit our new bakery, located right next to the pharmacy. Our store is open from seven a.m. to eleven p.m. every day. Thank you for shopping with us!",
+   "sample": "Attention, shoppers! / Welcome to Greenfield Market. / This week only, / we are offering special discounts / on fresh fruit, ↗ vegetables, ↗ and dairy products. ↘ ...",
+   "points": [
+    "나열(fresh fruit, vegetables, and dairy products)은 앞 둘 올리고 마지막 내리기",
+    "fifty dollars, seven a.m., eleven p.m. 숫자를 또렷하게",
+    "r과 l 구분: reusable, bakery, located, pharmacy",
+    "v 소리(vegetables, receive, visit)는 윗니를 아랫입술에 대고"
+   ]
+  },
+  {
+   "key": "q03",
+   "part": 2,
+   "title": "Q3 · 사진 묘사하기",
+   "dir": "사진을 가능한 한 자세히 묘사하세요.",
+   "prep": 45,
+   "ans": 30,
+   "sceneText": "카페 안이에요. 앞쪽 카운터에서 바리스타 한 명이 커피를 만들고 있고, 카운터 앞에서는 여자 한 명이 줄을 서서 휴대폰을 보고 있어요. 창가 테이블에는 남자 두 명이 마주 앉아 노트북 화면을 보며 이야기하고 있고, 벽에는 칠판 메뉴판이 걸려 있어요.",
+   "sample": "This picture was taken in a café. In the front, a barista is making coffee behind the counter. In front of the counter, a woman is standing in line, and she is looking at her phone. By the window, two men are sitting across from each other, and they are talking while looking at a laptop screen. On the wall, there is a chalkboard menu. It looks like a relaxed afternoon at the café.",
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken in a café)",
+    "사람마다 위치 + 현재진행형 동작 (is making, is standing, are talking)",
+    "across from each other, by the window 같은 위치 표현",
+    "사물(칠판 메뉴판)과 느낌 한 문장으로 마무리, 30초 채우기"
+   ]
+  },
+  {
+   "key": "q07",
+   "part": 3,
+   "title": "Q7 · 질문에 답하기",
+   "dir": "질문에 답하세요.",
+   "prep": 3,
+   "ans": 30,
+   "ctx": "Imagine that a British marketing firm is doing research in your country. You have agreed to participate in a telephone interview about reading habits.",
+   "q": "Which do you prefer, reading books on paper or on an electronic device? Why?",
+   "sample": "I prefer reading books on an electronic device. First, it is very convenient. I can carry hundreds of books on my phone, so I can read anywhere, for example on the subway on my way to work. Second, e-books are usually cheaper than paper books, and I can buy them instantly. Of course, paper books are easier on the eyes, but for these reasons I prefer electronic devices.",
+   "points": [
+    "첫 문장에 선택을 분명히 (I prefer ~)",
+    "이유 2개(First, Second) + 출퇴근 같은 자기 예시",
+    "다른 쪽 장점을 짧게 인정하고 마무리",
+    "Because로 문장을 따로 시작하지 않기, 30초 거의 다 쓰기"
+   ]
+  },
+  {
+   "key": "q10",
+   "part": 4,
+   "title": "Q10 · 제공된 정보로 답하기",
+   "dir": "일정표를 읽고 전화 문의에 답하세요. 질문은 두 번 읽어 줘요.",
+   "read": 45,
+   "prep": 3,
+   "ans": 30,
+   "twice": true,
+   "ctx": "Hi, I signed up for the business writing workshop, but I lost my schedule. Could you answer a few questions for me?",
+   "q": "I'm mostly interested in hearing from the speakers. Could you tell me about all the lectures and presentations scheduled for the day?",
+   "sample": "Sure. There are two talks you can attend. First, at 9:30 a.m., Karen Lee will give a lecture on writing clear emails. Then, at 1 p.m., Sarah Kim will give a presentation called 'Proposals That Win.' Please note that Daniel Park's lecture on writing reports, which was scheduled for 1 p.m., has been canceled.",
+   "points": [
+    "들을 수 있는 강연·발표 개수를 먼저 말하기",
+    "시간 순서대로 시간·제목·발표자",
+    "취소된 강연도 알려 주기 (has been canceled)",
+    "그룹 활동, 점심은 묻지 않았으니 짧게 또는 생략"
+   ]
+  },
+  {
+   "key": "q11",
+   "part": 5,
+   "title": "Q11 · 의견 제시하기",
+   "dir": "의견과 이유, 예시를 들어 답하세요.",
+   "prep": 45,
+   "ans": 60,
+   "q": "Do you agree or disagree with the following statement? Companies should allow employees to work from home several days a week. Give specific reasons and examples to support your opinion.",
+   "sample": "I agree that companies should allow employees to work from home several days a week. First, working from home saves a lot of time. For example, my commute takes about an hour each way, so if I worked from home twice a week, I could use those four hours to exercise or study English. Second, many people can focus better at home because there are fewer interruptions. Last year, when I worked from home during a busy project, I finished my reports faster than in the office. Of course, face-to-face meetings are still important, so two or three days a week is a good balance. For these reasons, I agree with this statement.",
+   "points": [
+    "첫 문장에 입장 분명히 (I agree that ~)",
+    "이유 2개 + 자기 경험 예시 (과거 시제 정확히: worked, finished)",
+    "반대쪽(대면 회의)을 짧게 인정하고 균형 잡기",
+    "마무리 문장, 60초 거의 다 쓰기"
+   ]
+  }
+ ],
+ "info": {
+  "title": "Effective Business Writing Workshop",
+  "sub": "Saturday, January 9 · Lincoln Community Center, Room 204 · Fee: $40 (lunch included)",
+  "rows": [
+   {
+    "t": "9:00 AM",
+    "d": "Registration"
+   },
+   {
+    "t": "9:30 AM",
+    "d": "Lecture: Writing Clear Emails (Karen Lee)"
+   },
+   {
+    "t": "10:30 AM",
+    "d": "Group Activity: Editing Practice"
+   },
+   {
+    "t": "12:00 PM",
+    "d": "Lunch"
+   },
+   {
+    "t": "1:00 PM",
+    "d": "Lecture: Writing Reports (Daniel Park) — CANCELED"
+   },
+   {
+    "t": "1:00 PM",
+    "d": "Presentation: Proposals That Win (Sarah Kim)"
+   },
+   {
+    "t": "2:30 PM",
+    "d": "Q&A and Closing"
+   }
+  ]
+ }
+}
