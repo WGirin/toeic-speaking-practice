@@ -61,3 +61,6 @@ textarea{min-height:80px;font-size:13px;word-break:break-all}
 details.ans{margin-top:6px;font-size:14px}
 details.ans ul{margin:4px 0 0;padding-left:18px}
 .stack{display:grid;gap:8px}
+.photo{max-height:58vh;object-fit:contain;background:#000}
+.credit{font-size:11px;opacity:.6;text-align:right;margin-top:2px}
+.thumb{width:100%;max-width:320px;border-radius:8px;display:block;margin:6px 0}

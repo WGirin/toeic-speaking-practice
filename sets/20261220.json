@@ -49,7 +49,14 @@
     "가장 눈에 띄는 사람부터 위치 표현과 함께 (In the middle / On the right)",
     "현재진행형으로 동작 묘사 (is making, is waiting)",
     "사물·배경 한두 개 더하고 느낌 한 문장으로 마무리"
-   ]
+   ],
+   "photo": {
+    "src": "photos/cafe_counter.jpg",
+    "credit": "Photo: Vitaly Gariev / Unsplash",
+    "link": "https://unsplash.com/photos/lJZHt9-vhHI",
+    "desc": "카페 계산대예요. 안경을 쓰고 앞치마를 두른 직원이 웃으며 카운터 뒤에 서 있고, 앞에는 카드 단말기가 놓여 있어요. 왼쪽에서는 남자와 여자 손님이 줄을 서 있고, 남자는 직원에게 무언가를 건네고 있어요. 뒤쪽 벽에는 Coffee라고 쓰인 칠판이 걸려 있어요.",
+    "sample": "This picture was taken at the counter of a coffee shop. Behind the counter, a barista wearing glasses and an apron is smiling at the customers. There is a card machine on the counter. On the left, a man and a woman are standing in line, and the man is handing something to the barista. On the wall, there is a chalkboard sign that says 'Coffee'. The atmosphere looks friendly."
+   }
   },
   {
    "key": "q04",
@@ -66,7 +73,14 @@
     "위치 표현 다양하게 (On the left / In the background)",
     "사람마다 동작 하나 + 옷이나 물건 하나",
     "30초 안에 멈춤 없이 끝내기"
-   ]
+   ],
+   "photo": {
+    "src": "photos/street_fruit.jpg",
+    "credit": "Photo: Kelvin Zyteng / Unsplash",
+    "link": "https://unsplash.com/photos/mV07yKql3jE",
+    "desc": "길가 과일 노점이에요. 과일을 가득 실은 수레 두 대가 가게 앞 인도에 서 있어요. 왼쪽 수레에서는 검은 셔츠를 입은 남자가 과일을 정리하고 있고, 오른쪽 수레 뒤에는 다른 남자가 앉아 있어요. 수레에는 가격표와 저울이 있고, 위쪽 벽에는 주차 금지 표지판이 붙어 있어요.",
+    "sample": "This picture was taken on a street. Two fruit carts are parked on the sidewalk in front of a shop. They are full of colorful fruit, such as oranges, apples, and grapes. On the left, a man in a black shirt is arranging the fruit. Behind the cart on the right, another man is sitting. There are price signs and a scale on the carts, and a no-parking sign is on the wall. It looks like a busy market street."
+   }
   },
   {
    "key": "q05",

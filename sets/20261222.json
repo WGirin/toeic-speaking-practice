@@ -32,7 +32,14 @@
     "사람마다 위치 + 현재진행형 (is checking, is putting, are pushing)",
     "behind the counter, in the background, from the ceiling 위치 표현",
     "suitcase, luggage, departure board 단어와 마무리 한 문장으로 30초 채우기"
-   ]
+   ],
+   "photo": {
+    "src": "photos/airport.jpg",
+    "credit": "Photo: Edwin Petrus / Unsplash",
+    "link": "https://unsplash.com/photos/5YRc3AHgogY",
+    "desc": "공항 체크인 구역이에요. 사람들이 줄을 따라 길게 서 있고, 여러 명이 여행 가방과 카트를 끌고 있어요. 가운데에서는 검은 옷을 입은 남자가 걸어가고 있고, 오른쪽 카운터 앞에는 아이 한 명이 카트 옆에 서 있어요. 높은 천장 아래 카운터 위로 모니터들이 걸려 있어요.",
+    "sample": "This picture was taken at an airport check-in area. Many people are standing in line in front of the counters. Some of them are pulling suitcases, and a few are pushing luggage carts. In the middle, a man in black clothes is walking past the line. On the right, a boy is standing next to a cart. Above the counters, there are many monitors hanging from the ceiling. It looks like a busy travel day."
+   }
   },
   {
    "key": "q07",

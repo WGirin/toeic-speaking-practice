@@ -32,7 +32,14 @@
     "사람마다 위치 + 현재진행형 동작 (is making, is standing, are talking)",
     "across from each other, by the window 같은 위치 표현",
     "사물(칠판 메뉴판)과 느낌 한 문장으로 마무리, 30초 채우기"
-   ]
+   ],
+   "photo": {
+    "src": "photos/cafe_pay.jpg",
+    "credit": "Photo: Vitaly Gariev / Unsplash",
+    "link": "https://unsplash.com/photos/LnMvRnhfcuc",
+    "desc": "카페 안이에요. 앞치마를 두른 남자 직원이 카드 단말기를 들고 서 있고, 테이블에는 손님 세 명이 앉아 그를 올려다보고 있어요. 오른쪽 여자는 휴대폰을 들고 계산하려 하고 있고, 테이블 위에는 커피잔, 피자, 커피 프레스가 놓여 있어요.",
+    "sample": "This picture was taken in a café. On the right, a waiter wearing an apron is holding a card machine. Three customers are sitting at a table, and they are looking up at him. The woman on the right is holding her phone because she is about to pay. On the table, there are coffee cups, a pizza, and a coffee press. It looks like they are finishing their lunch."
+   }
   },
   {
    "key": "q07",

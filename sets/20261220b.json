@@ -32,7 +32,14 @@
     "발표하는 사람부터: 위치 + 동작 (In front of a whiteboard, ~ is pointing at)",
     "나머지 사람들 동작을 현재진행형으로 하나씩",
     "사물과 배경(창밖 건물) 후 느낌 한 문장"
-   ]
+   ],
+   "photo": {
+    "src": "photos/meeting.jpg",
+    "credit": "Photo: Vitaly Gariev / Unsplash",
+    "link": "https://unsplash.com/photos/-Lzdk59aldE",
+    "desc": "회의실이에요. 체크무늬 재킷을 입은 여자가 플립차트 옆에 서서 펜으로 가리키며 설명하고 있어요. 테이블에는 세 사람이 앉아 듣고 있고, 앞쪽 남자 앞에는 노트북과 커피 컵이 있어요. 뒤쪽 화면에는 막대그래프가 떠 있어요.",
+    "sample": "This picture was taken in a meeting room. On the right, a woman in a checked jacket is standing next to a flip chart, and she is pointing at it with a pen. Three people are sitting at long white tables and listening to her. In front of the man in the front, there is a laptop and a paper coffee cup. In the background, a screen is showing some bar graphs. It looks like a training session."
+   }
   },
   {
    "key": "q07",

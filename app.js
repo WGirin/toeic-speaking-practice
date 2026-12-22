@@ -68,8 +68,10 @@ function infoHTML() {
 function bodyHTML(it, phase) {
   let h = '';
   if (it.part === 1) h += `<div class="passage">${esc(it.passage)}</div>`;
-  if (it.part === 2) h += sceneSVG(it.scene) || `<div class="passage" style="font-size:16px">${esc(it.sceneText)}</div>`;
-  if (it.part === 2 && it.scene) h += `<details><summary>장면 설명 보기</summary><p class="hint">${esc(it.sceneText)}</p></details>`;
+  // 실제 시험처럼 사진만 보여 주고, 장면 설명은 답변 뒤(복습)에만 보여 줘요
+  if (it.part === 2 && it.photo) h += `<img class="scene photo" src="${esc(it.photo.src)}" alt="묘사할 사진"><div class="credit">${esc(it.photo.credit || '')}</div>`;
+  else if (it.part === 2) h += sceneSVG(it.scene) || `<div class="passage" style="font-size:16px">${esc(it.sceneText)}</div>`;
+  if (it.part === 2 && it.scene && !it.photo) h += `<details><summary>장면 설명 보기</summary><p class="hint">${esc(it.sceneText)}</p></details>`;
   if (it.part === 4) h += infoHTML();
   if (it.ctx && it.part === 3) h += `<p class="hint">${esc(it.ctx)}</p>`;
   // 실제 시험처럼 Q8-10 질문은 소리로만 들려주고 글은 답변 뒤(복습)에만 보여 줘요
@@ -89,8 +91,9 @@ function renderLists() {
     const showAns = (r || isPast() || g) && (it.sample || (it.points && it.points.length));
     return `<li><div style="flex:1 1 220px"><div>${esc(it.title)}${g ? ` <b>· ${esc(g.score)}/${esc(g.max || (it.key === 'q11' ? 5 : 3))}점</b>` : ''}</div><div class="tag">${esc(fname(it, r))}</div>${r ? `<audio controls preload="none" src="${URL.createObjectURL(r)}"></audio>` : ''}
       ${(r || isPast()) && it.q ? `<div class="tx">질문: ${esc(it.q)}</div>` : ''}
+      ${(r || isPast()) && it.photo ? `<img class="thumb" src="${esc(it.photo.src)}" alt=""><div class="tx">사진: ${esc(it.photo.desc || it.sceneText || '')}</div>${it.sceneText && it.sceneText !== it.photo.desc ? `<div class="tx">처음 낸 장면 설명: ${esc(it.sceneText)}</div>` : ''}` : ''}
       ${g && g.feedback ? `<div class="fb">${esc(g.feedback)}</div>` : ''}${g && g.transcript ? `<div class="tx">내 답: “${esc(g.transcript)}”</div>` : ''}
-      ${showAns ? `<details class="ans"><summary>모범 답안과 채점 포인트</summary>${it.sample ? `<p>${esc(it.sample)}</p>` : ''}${it.points && it.points.length ? `<ul>${it.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</details>` : ''}</div>
+      ${showAns ? `<details class="ans"><summary>모범 답안과 채점 포인트</summary>${it.photo && it.photo.sample ? `<p><b>사진 묘사 예:</b> ${esc(it.photo.sample)}</p>` : ''}${it.sample && !(it.photo && it.photo.sample && it.photo.desc === it.sceneText) ? `<p>${it.photo && it.photo.sample ? '<b>장면 설명 기준:</b> ' : ''}${esc(it.sample)}</p>` : ''}${it.points && it.points.length ? `<ul>${it.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</details>` : ''}</div>
       <div class="row">${r ? '<span class="st ok">녹음됨</span>' : '<span class="st">녹음 없음</span>'}<button class="sec" data-redo="${i}">${r ? '다시 풀기' : '풀기'}</button></div></li>`;
   }).join('');
 }
