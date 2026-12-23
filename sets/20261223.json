@@ -1,0 +1,131 @@
+{
+ "id": "20261223",
+ "date": "2026-12-23",
+ "items": [
+  {
+   "ans": 45,
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "key": "q01",
+   "part": 1,
+   "passage": "Welcome to the Harbor City Museum of Natural History. Before you begin your visit, please take a moment to review today's highlights. On the first floor, you can explore our dinosaur, ocean, and rainforest exhibits. The planetarium show begins every hour on the second floor. Our gift shop, café, and restrooms are located near the main entrance. Please remember that photography with flash is not allowed. Enjoy your visit!",
+   "points": [
+    "f 발음: first, floor, flash, photography는 윗니를 아랫입술에 대고",
+    "나열(dinosaur, ocean, and rainforest / gift shop, café, and restrooms)은 올리고 올리고 마지막에 내리기",
+    "고유명사 Harbor City Museum of Natural History를 끊지 않고 또박또박",
+    "의미 단위로 끊어 읽고 문장 끝은 내리기"
+   ],
+   "prep": 45,
+   "sample": "Welcome to the Harbor City Museum / of Natural History.↘ / Before you begin your visit, / please take a moment / to review today's highlights.↘ / On the first floor, / you can explore our dinosaur,↗ / ocean,↗ / and rainforest exhibits.↘",
+   "title": "Q1 · 소리 내어 읽기"
+  },
+  {
+   "ans": 30,
+   "dir": "화면의 사진을 최대한 자세히 묘사하세요.",
+   "key": "q03",
+   "part": 2,
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken at ...)",
+    "위치 표현(in the middle, on the left, next to, at the top)으로 순서대로",
+    "사람 동작은 현재진행형 (is pulling, is looking, are sitting)",
+    "마지막에 느낌·추측 한 문장 (It seems like ...)"
+   ],
+   "prep": 45,
+   "sample": "This picture was taken at a busy train station. In the middle, a red and white train is stopped at the platform, and there are signs with the numbers 8 and 7 above it. In the front, many people are standing or walking on the platform. On the right, a woman with a backpack is walking away, and a person in a red jacket is talking on the phone. Red lanterns are hanging from the roof, and a yellow caution sign is standing on the ground. It seems like many people are waiting to get on the train.",
+   "sceneText": "기차역 플랫폼이에요. 가운데에는 빨간색과 흰색 기차가 서 있고, 그 위에 8번과 7번 승강장 표지판이 있어요. 앞쪽에서는 많은 사람이 플랫폼에 서 있거나 걸어가고 있어요. 오른쪽에서는 배낭을 멘 여자가 걸어가고, 빨간 옷을 입은 사람이 전화를 하고 있어요. 지붕에는 빨간 등이 걸려 있고, 바닥에는 노란 주의 표지판이 서 있어요.",
+   "title": "Q3 · 사진 묘사하기",
+   "photo": {
+    "src": "photos/train_station.jpg",
+    "credit": "Photo: David Kristianto / Unsplash",
+    "link": "https://unsplash.com/photos/O3tFAuxf0CQ",
+    "desc": "기차역 플랫폼이에요. 가운데에는 빨간색과 흰색 기차가 서 있고, 그 위에 8번과 7번 승강장 표지판이 있어요. 앞쪽에서는 많은 사람이 플랫폼에 서 있거나 걸어가고 있어요. 오른쪽에서는 배낭을 멘 여자가 걸어가고, 빨간 옷을 입은 사람이 전화를 하고 있어요. 지붕에는 빨간 등이 걸려 있고, 바닥에는 노란 주의 표지판이 서 있어요.",
+    "sample": "This picture was taken at a busy train station. In the middle, a red and white train is stopped at the platform, and there are signs with the numbers 8 and 7 above it. In the front, many people are standing or walking on the platform. On the right, a woman with a backpack is walking away, and a person in a red jacket is talking on the phone. Red lanterns are hanging from the roof, and a yellow caution sign is standing on the ground. It seems like many people are waiting to get on the train."
+   }
+  },
+  {
+   "ans": 30,
+   "ctx": "Imagine that a transportation company is doing research in your country. You have agreed to participate in a telephone interview about commuting.",
+   "dir": "상황을 듣고 질문에 답하세요.",
+   "key": "q07",
+   "part": 3,
+   "points": [
+    "첫 문장에 바로 입장",
+    "이유는 because로 앞 문장에 이어 붙이기 (Because로 새 문장 시작하지 않기)",
+    "예시는 과거 시제 (last year I took ...)",
+    "30초를 채우고 마무리 문장"
+   ],
+   "prep": 3,
+   "q": "What are the advantages of taking public transportation instead of driving your own car to work? Why?",
+   "sample": "I think taking public transportation has some clear advantages. First, it is cheaper because I don't have to pay for gas or parking. Second, I can read or rest on the subway, so my commute is less stressful. For example, last year I took the subway to work every day, and I saved a lot of money. That's why I prefer public transportation.",
+   "title": "Q7 · 질문에 답하기"
+  },
+  {
+   "ans": 30,
+   "ctx": "Hi, I'm planning to attend the career fair in February, but I lost the schedule. Could you answer a few questions for me?",
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요.",
+   "key": "q10",
+   "part": 4,
+   "points": [
+    "취소된 1시 패널 토론 꼭 언급",
+    "점심 뒤 일정 3개 모두 (패널 취소, 모의 면접, 네트워킹)",
+    "시간과 장소(Room 205) 정확히",
+    "First, Then, Finally로 연결"
+   ],
+   "prep": 3,
+   "q": "I'm mostly interested in the afternoon. Could you tell me about all the events that are scheduled after lunch?",
+   "read": 45,
+   "sample": "Sure. After lunch, there are a few events. First, the panel discussion on careers in healthcare at 1 P.M. has unfortunately been canceled. Then, from 2 to 3:30 P.M., you can take part in mock interviews with recruiters in Room 205. Finally, from 3:30 to 4:30 P.M., there is a networking hour with local employers.",
+   "title": "Q10 · 제공된 정보로 답하기",
+   "twice": true
+  },
+  {
+   "ans": 60,
+   "dir": "질문에 대한 의견을 이유와 예시를 들어 말하세요.",
+   "key": "q11",
+   "part": 5,
+   "points": [
+    "첫 문장에 찬반 분명히",
+    "이유 2개 + 구체적인 경험 예시 (과거 시제)",
+    "반대 의견 한 문장 인정 후 마무리",
+    "같은 말 되풀이하지 않고 60초 채우기"
+   ],
+   "prep": 45,
+   "q": "Do you agree or disagree with the following statement? It is better to live in a big city than in a small town. Use specific reasons and examples to support your opinion.",
+   "sample": "I agree that it is better to live in a big city. First, there are many more job opportunities, so young people can find work that fits their skills. Second, big cities have convenient public transportation and many hospitals, stores, and cultural facilities. For example, when my friend moved from a small town to Seoul, they found a better job within a few months, and they could easily go to concerts and museums on weekends. Of course, big cities can be noisy and expensive, but I think the benefits are greater. That's why I believe living in a big city is better.",
+   "title": "Q11 · 의견 제시하기"
+  }
+ ],
+ "info": {
+  "rows": [
+   {
+    "d": "Registration & Welcome Coffee",
+    "t": "9:30–10:00 A.M."
+   },
+   {
+    "d": "Keynote Speech: Finding Jobs in Green Energy (Dr. Karen Lewis)",
+    "t": "10:00–11:00 A.M."
+   },
+   {
+    "d": "Resume Review Booths (Room 101)",
+    "t": "11:00 A.M.–12:00 P.M."
+   },
+   {
+    "d": "Lunch (provided)",
+    "t": "12:00–1:00 P.M."
+   },
+   {
+    "d": "Panel Discussion: Careers in Healthcare — CANCELED",
+    "t": "1:00–2:00 P.M."
+   },
+   {
+    "d": "Mock Interviews with Recruiters (Room 205)",
+    "t": "2:00–3:30 P.M."
+   },
+   {
+    "d": "Networking Hour with Local Employers",
+    "t": "3:30–4:30 P.M."
+   }
+  ],
+  "sub": "Saturday, February 6 · Maple Ridge Convention Center, Hall B · Admission: $10 (free for students)",
+  "title": "Maple Ridge Career Fair"
+ }
+}
