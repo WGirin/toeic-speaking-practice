@@ -8,3 +8,4 @@ Q3·Q4 사진 묘사 문제의 사진은 모두 Unsplash License(무료 사용, 
 - photos/meeting.jpg: Vitaly Gariev / Unsplash, https://unsplash.com/photos/-Lzdk59aldE
 - photos/street_fruit.jpg: Kelvin Zyteng / Unsplash, https://unsplash.com/photos/mV07yKql3jE
 - photos/train_station.jpg: David Kristianto / Unsplash, https://unsplash.com/photos/O3tFAuxf0CQ
+- photos/park_picnic.jpg: Vitaly Gariev / Unsplash, https://unsplash.com/photos/TZzGv37JzXE

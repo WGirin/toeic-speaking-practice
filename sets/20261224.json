@@ -1,0 +1,127 @@
+{
+ "id": "20261224",
+ "date": "2026-12-24",
+ "items": [
+  {
+   "ans": 45,
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "key": "q01",
+   "part": 1,
+   "passage": "Good evening, and here is your Channel Five weather forecast. Heavy rain and strong winds are moving in from the west, so please drive carefully tonight. Temperatures will fall to five degrees in Riverdale, Fairmont, and Silver Lake. By Friday afternoon, however, the clouds will clear, and we can expect sunshine throughout the weekend. Visit our website for the latest weather updates. Next, Victor Reeves has the sports news.",
+   "points": [
+    "f(forecast, five, fall, Friday)는 윗니를 아랫입술에 대고, p로 내지 않기",
+    "v(evening, heavy, drive, visit, Victor)를 b로 내지 않기",
+    "winds, degrees, clouds, news의 끝소리 z를 울려서 내기",
+    "지명 나열(Riverdale ↗, Fairmont ↗, Silver Lake ↘) 억양"
+   ],
+   "prep": 45,
+   "sample": "Good evening,↗ / and here is your Channel Five / weather forecast.↘ / Heavy rain and strong winds / are moving in from the west,↗ / so please drive carefully tonight.↘ / Temperatures will fall to five degrees / in Riverdale,↗ / Fairmont,↗ / and Silver Lake.↘",
+   "title": "Q1 · 소리 내어 읽기"
+  },
+  {
+   "ans": 30,
+   "dir": "화면의 사진을 최대한 자세히 묘사하세요.",
+   "key": "q03",
+   "part": 2,
+   "points": [
+    "장소와 계절 한 문장으로 시작 (This picture was taken in a park in autumn.)",
+    "사람 동작은 are sitting, are holding처럼 문장을 끝까지 완성",
+    "매트 위 사물(바구니, 보온병, 사과)과 배경(낙엽, 나무)까지 말하기",
+    "마지막에 느낌 한 문장 (It seems like ...)"
+   ],
+   "prep": 45,
+   "sample": "This picture was taken in a park in autumn. Four women are sitting on a gray mat on the grass. They are holding cups and smiling while they talk to each other. In the middle of the mat, there is a picnic basket, two thermoses, and some apples. On the ground, there are many yellow leaves, and there are tall trees in the background. It seems like they are enjoying a relaxing afternoon together.",
+   "sceneText": "가을 공원 잔디밭이에요. 여자 네 명이 회색 매트 위에 둘러앉아 컵을 들고 웃으며 이야기하고 있어요. 가운데에는 피크닉 바구니와 보온병 두 개, 사과와 빵이 놓여 있어요. 바닥에는 노란 낙엽이 많이 떨어져 있고, 뒤쪽에는 큰 나무들이 있어요.",
+   "title": "Q3 · 사진 묘사하기",
+   "photo": {
+    "src": "photos/park_picnic.jpg",
+    "credit": "Photo: Vitaly Gariev / Unsplash",
+    "link": "https://unsplash.com/photos/TZzGv37JzXE",
+    "desc": "가을 공원 잔디밭이에요. 여자 네 명이 회색 매트 위에 둘러앉아 컵을 들고 웃으며 이야기하고 있어요. 가운데에는 피크닉 바구니와 보온병 두 개, 사과와 빵이 놓여 있어요. 바닥에는 노란 낙엽이 많이 떨어져 있고, 뒤쪽에는 큰 나무들이 있어요.",
+    "sample": "This picture was taken in a park in autumn. Four women are sitting on a gray mat on the grass. They are holding cups and smiling while they talk to each other. In the middle of the mat, there is a picnic basket, two thermoses, and some apples. On the ground, there are many yellow leaves, and there are tall trees in the background. It seems like they are enjoying a relaxing afternoon together."
+   }
+  },
+  {
+   "ans": 30,
+   "ctx": "Imagine that an Australian marketing firm is doing research in your country. You have agreed to participate in a telephone interview about shopping for clothes.",
+   "dir": "상황을 듣고 질문에 답하세요.",
+   "key": "q07",
+   "part": 3,
+   "points": [
+    "첫 문장에 바로 입장 (I think it is better to ...)",
+    "이유 두 개를 First, Second로 나누기",
+    "이유는 because나 so로 앞 문장에 이어 붙이기 (Because로 새 문장 시작하지 않기)",
+    "예시는 과거 시제로 (last month I bought ...)"
+   ],
+   "prep": 3,
+   "q": "Do you think it is better to buy clothes online or at a store? Why?",
+   "sample": "I think it is better to buy clothes at a store. First, I can try them on, so I can be sure that the size is right. Second, I can check the color and the material with my own eyes. For example, last month I bought a jacket online, but it was too small, and I had to send it back. That's why I prefer shopping at a store.",
+   "title": "Q7 · 질문에 답하기"
+  },
+  {
+   "ans": 30,
+   "ctx": "Hi, I heard that your community center is offering some classes in March. I'd like to get some more information.",
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요. 질문은 두 번 들려줘요.",
+   "key": "q10",
+   "part": 4,
+   "points": [
+    "저녁 수업 세 개를 모두 언급: 화 6:00 Digital Photography, 목 6:30 Beginner Guitar(취소), 금 7:00 Conversational Spanish",
+    "목요일 기타 수업 취소 안내 (has been canceled)",
+    "요일·시간·수업·강사를 한 문장에 담기",
+    "First, Then, Finally로 연결해 30초 안에 끝내기"
+   ],
+   "prep": 3,
+   "q": "I work during the day, so I can only come in the evening. Could you tell me about all the evening classes on the schedule?",
+   "read": 45,
+   "sample": "Sure. There are three classes in the evening, but one of them has been canceled. First, on Tuesday, March 2nd, Marcus Reed will teach Digital Photography from 6 to 8 p.m. The Beginner Guitar class with Leo Vargas on Thursday, March 4th, at 6:30 p.m. has been canceled. Finally, on Friday, March 5th, Sofia Ramos will teach Conversational Spanish from 7 to 9 p.m.",
+   "title": "Q10 · 제공된 정보로 답하기",
+   "twice": true
+  },
+  {
+   "ans": 60,
+   "dir": "질문에 대한 의견을 이유와 예시를 들어 말하세요.",
+   "key": "q11",
+   "part": 5,
+   "points": [
+    "첫 문장에 하나를 분명히 고르기",
+    "이유 2개를 First, Second로 나누기",
+    "For example로 경험 하나를 꼭 넣고 과거 시제로 말하기",
+    "For these reasons, ...로 마무리"
+   ],
+   "prep": 45,
+   "q": "Which of the following is the most important quality of a good manager: communication skills, work experience, or a sense of humor? Give specific reasons and examples to support your opinion.",
+   "sample": "I think communication skills are the most important quality of a good manager. First, a manager has to explain goals clearly, so that everyone knows what to do. Second, team members feel more comfortable when their manager listens to them. For example, my previous manager had a short meeting with us every Monday and asked about our problems. One time, I was having trouble with a project, and my manager helped me change the schedule, so we finished it on time. Of course, work experience is important too, but it is not useful if a manager can't share it. For these reasons, I think communication skills are the most important.",
+   "title": "Q11 · 의견 제시하기"
+  }
+ ],
+ "info": {
+  "rows": [
+   {
+    "d": "Watercolor Painting (Nina Foster)",
+    "t": "Mon, Mar 1, 10:00–11:30 a.m."
+   },
+   {
+    "d": "Digital Photography (Marcus Reed)",
+    "t": "Tue, Mar 2, 6:00–8:00 p.m."
+   },
+   {
+    "d": "Home Gardening (Olivia Grant)",
+    "t": "Wed, Mar 3, 2:00–3:30 p.m."
+   },
+   {
+    "d": "Beginner Guitar (Leo Vargas) — CANCELED",
+    "t": "Thu, Mar 4, 6:30–8:00 p.m."
+   },
+   {
+    "d": "Conversational Spanish (Sofia Ramos)",
+    "t": "Fri, Mar 5, 7:00–9:00 p.m."
+   },
+   {
+    "d": "Family Craft Workshop (Grace Hill)",
+    "t": "Sat, Mar 6, 11:00 a.m.–1:00 p.m."
+   }
+  ],
+  "sub": "March 1–6 · 48 Garden Street · Fee: $25 per class (materials included)",
+  "title": "Brookside Community Center: Spring Class Schedule"
+ }
+}
