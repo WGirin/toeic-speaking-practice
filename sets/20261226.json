@@ -1,0 +1,230 @@
+{
+ "id": "20261226",
+ "date": "2026-12-26",
+ "items": [
+  {
+   "ans": 45,
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "key": "q01",
+   "part": 1,
+   "passage": "Are you looking for the perfect place for a family dinner? Then visit River Valley Restaurant, the newest seafood restaurant in Franklin. Our award-winning chef, Vivian Rose, prepares fresh fish, vegetable soup, and homemade bread every day. This February, all visitors will receive a free dessert with every dinner order. To reserve a table, call us or visit our website. We look forward to serving you very soon!",
+   "points": [
+    "v(visit, Valley, Vivian, vegetable, serving)는 윗니를 아랫입술에 대고, b로 내지 않기",
+    "f(perfect, family, Franklin, fresh fish, free)를 p로 내지 않기",
+    "첫 문장은 Are you로 묻는 질문이라 끝을 올리기",
+    "나열(fresh fish ↗, vegetable soup ↗, and homemade bread ↘) 억양"
+   ],
+   "prep": 45,
+   "sample": "Are you looking for the perfect place / for a family dinner?↗ / Then visit River Valley Restaurant,↗ / the newest seafood restaurant in Franklin.↘ / Our award-winning chef,↗ / Vivian Rose,↗ / prepares fresh fish,↗ / vegetable soup,↗ / and homemade bread↘ every day.",
+   "title": "Q1 · 소리 내어 읽기"
+  },
+  {
+   "ans": 45,
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "key": "q02",
+   "part": 1,
+   "passage": "Good morning, everyone, and welcome to the Fort Everly walking tour. My name is Oliver, and I will be your guide today. Over the next two hours, we will visit the old lighthouse, the flower garden, and the famous Liberty Bridge. The path can be rough, so please watch your step and stay with the group. After the tour, feel free to explore the village shops. Now, let's get started!",
+   "points": [
+    "r과 l 구분 (Everly, Oliver, lighthouse, Liberty, rough)",
+    "th(the, path, with)를 t나 d로 내지 않기",
+    "나열(lighthouse ↗, flower garden ↗, Liberty Bridge ↘) 억양",
+    "안내하듯 밝은 목소리로, 의미 단위로 끊어 읽기"
+   ],
+   "prep": 45,
+   "sample": "Good morning, everyone,↗ / and welcome to the Fort Everly walking tour.↘ / My name is Oliver,↗ / and I will be your guide today.↘ / Over the next two hours,↗ / we will visit the old lighthouse,↗ / the flower garden,↗ / and the famous Liberty Bridge.↘",
+   "title": "Q2 · 소리 내어 읽기"
+  },
+  {
+   "ans": 30,
+   "dir": "화면의 사진을 최대한 자세히 묘사하세요.",
+   "key": "q03",
+   "part": 2,
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken in a library.)",
+    "사람 → 사물 → 배경 순서로 6문장 정도",
+    "is standing, are sitting처럼 동사를 끝까지 완성",
+    "마지막에 느낌 한 문장 (It seems like ...)"
+   ],
+   "prep": 45,
+   "sample": "This picture was taken in a library. On both sides, there are tall bookshelves full of books. In the middle, several people are sitting in a row at a long wooden table, and they are studying with their laptops. The man in the front is wearing a white sweater, and his jacket is hanging on the back of his chair. In the background, I can see some stairs and a yellow ceiling. It seems like a quiet place to study.",
+   "sceneText": "도서관 안이에요. 양쪽에 책이 가득 꽂힌 높은 책장이 있고, 가운데 긴 나무 테이블에 여러 사람이 한 줄로 앉아 노트북을 보며 공부하고 있어요. 앞쪽 남자는 흰 옷을 입고 의자 등받이에 외투를 걸어 두었어요. 뒤쪽에는 계단과 노란 천장 조명이 보여요.",
+   "title": "Q3 · 사진 묘사하기",
+   "photo": {
+    "src": "photos/library_table.jpg",
+    "credit": "Photo: Fer Troulik / Unsplash",
+    "link": "https://unsplash.com/photos/ct1NZSUSWUc",
+    "desc": "도서관 안이에요. 양쪽에 책이 가득 꽂힌 높은 책장이 있고, 가운데 긴 나무 테이블에 여러 사람이 한 줄로 앉아 노트북을 보며 공부하고 있어요. 앞쪽 남자는 흰 옷을 입고 의자 등받이에 외투를 걸어 두었어요. 뒤쪽에는 계단과 노란 천장 조명이 보여요.",
+    "sample": "This picture was taken in a library. On both sides, there are tall bookshelves full of books. In the middle, several people are sitting in a row at a long wooden table, and they are studying with their laptops. The man in the front is wearing a white sweater, and his jacket is hanging on the back of his chair. In the background, I can see some stairs and a yellow ceiling. It seems like a quiet place to study."
+   }
+  },
+  {
+   "ans": 30,
+   "dir": "화면의 사진을 최대한 자세히 묘사하세요.",
+   "key": "q04",
+   "part": 2,
+   "points": [
+    "장소와 사람 수를 먼저 말하기 (There are two chefs)",
+    "옷차림 표현 (wearing white hats and white uniforms)",
+    "위치 표현: in the front, behind, on the counter, in the background",
+    "30초를 끝까지 채우고 느낌 한 문장으로 마무리"
+   ],
+   "prep": 45,
+   "sample": "This picture was taken in a restaurant kitchen. On the left, two chefs wearing white hats and white uniforms are working at the counter. In front of them, there is a tray of bread and pastries. Several silver heat lamps are hanging above the counter. On the shelf at the top, there are some books, bottles, and plates. It looks like the chefs are busy preparing food for customers.",
+   "sceneText": "식당 주방이에요. 왼쪽에서 흰 요리사 모자와 흰 옷을 입은 요리사 두 명이 조리대에서 일하고 있어요. 조리대 위에는 빵과 페이스트리가 담긴 쟁반이 있고, 그 위로 은색 보온 조명들이 걸려 있어요. 위쪽 선반에는 책과 병, 접시 같은 물건이 놓여 있어요.",
+   "title": "Q4 · 사진 묘사하기",
+   "photo": {
+    "src": "photos/restaurant_kitchen.jpg",
+    "credit": "Photo: Yanhao Fang / Unsplash",
+    "link": "https://unsplash.com/photos/rHjzjwxDP2g",
+    "desc": "식당 주방이에요. 왼쪽에서 흰 요리사 모자와 흰 옷을 입은 요리사 두 명이 조리대에서 일하고 있어요. 조리대 위에는 빵과 페이스트리가 담긴 쟁반이 있고, 그 위로 은색 보온 조명들이 걸려 있어요. 위쪽 선반에는 책과 병, 접시 같은 물건이 놓여 있어요.",
+    "sample": "This picture was taken in a restaurant kitchen. On the left, two chefs wearing white hats and white uniforms are working at the counter. In front of them, there is a tray of bread and pastries. Several silver heat lamps are hanging above the counter. On the shelf at the top, there are some books, bottles, and plates. It looks like the chefs are busy preparing food for customers."
+   }
+  },
+  {
+   "ans": 15,
+   "ctx": "Imagine that an American marketing firm is doing research in your country. You have agreed to participate in a telephone interview about taking trips.",
+   "dir": "상황을 듣고 질문에 답하세요.",
+   "key": "q05",
+   "part": 3,
+   "points": [
+    "두 가지(언제, 어디)를 모두 답하기",
+    "과거 시제 지키기 (took, went, stayed)",
+    "질문의 표현을 그대로 써서 시작 (The last time I took a trip was ...)"
+   ],
+   "prep": 3,
+   "q": "When was the last time you took a trip, and where did you go?",
+   "sample": "The last time I took a trip was two months ago. I went to Busan with my family, and we stayed there for two days. We enjoyed the beach and the seafood.",
+   "title": "Q5 · 질문에 답하기"
+  },
+  {
+   "ans": 15,
+   "dir": "질문에 답하세요.",
+   "key": "q06",
+   "part": 3,
+   "points": [
+    "방법과 이유를 모두 답하기",
+    "습관은 현재 시제로 (I usually get ...)",
+    "because로 같은 문장 안에 이유 붙이기"
+   ],
+   "prep": 3,
+   "q": "How do you usually get information about places to visit, and why do you use that method?",
+   "sample": "I usually get information from travel videos on the Internet because I can see the places before I go. They also show me good restaurants near the places, so it is easy to plan my trip.",
+   "title": "Q6 · 질문에 답하기"
+  },
+  {
+   "ans": 30,
+   "dir": "질문에 답하세요.",
+   "key": "q07",
+   "part": 3,
+   "points": [
+    "첫 문장에 바로 입장 (I prefer to travel ...)",
+    "이유 두 개를 First, Second로 나누기",
+    "Because로 새 문장을 시작하지 않고 앞 문장에 이어 붙이기",
+    "예시는 과거 시제로, my 빠뜨리지 않기 (with my friends)"
+   ],
+   "prep": 3,
+   "q": "Do you prefer to travel alone or with other people? Why?",
+   "sample": "I prefer to travel with other people. First, it is more fun because we can talk about our experiences and take pictures of each other. Second, we can share the cost of the hotel and the car, so it is cheaper. For example, last summer I went to Jeju Island with my friends, and we shared a rental car. I saved a lot of money. That's why I prefer to travel with other people.",
+   "title": "Q7 · 질문에 답하기"
+  },
+  {
+   "ans": 15,
+   "ctx": "Hi, I'm a new employee, and I'm going to attend the orientation in January. I can't find the schedule, so I'd like to ask you some questions.",
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요.",
+   "key": "q08",
+   "part": 4,
+   "points": [
+    "장소(Training Room A)와 시작 시간(9 a.m.) 모두 답하기",
+    "첫 일정은 cafeteria에서 하는 아침 식사라고 덧붙이기",
+    "전치사: in Training Room A, at the main office, at 9 a.m."
+   ],
+   "prep": 3,
+   "q": "Where will the orientation be held, and what time does the first event start?",
+   "read": 45,
+   "sample": "The orientation will be held in Training Room A at the main office. The first event is a welcome breakfast, and it starts at 9 a.m. in the cafeteria.",
+   "title": "Q8 · 제공된 정보로 답하기"
+  },
+  {
+   "ans": 15,
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요.",
+   "key": "q09",
+   "part": 4,
+   "points": [
+    "잘못 알고 있다는 말을 먼저 하기 (No, actually, that's not right.)",
+    "점심이 제공된다고 바로잡기 (lunch will be provided)",
+    "시간·장소·함께 먹는 사람까지 덧붙이기"
+   ],
+   "prep": 3,
+   "q": "I heard that I need to bring my own lunch that day. Is that right?",
+   "sample": "No, actually, that's not right. You don't need to bring your own lunch because lunch will be provided. You will have lunch with the team leaders in the cafeteria from 12 to 1 p.m.",
+   "title": "Q9 · 제공된 정보로 답하기"
+  },
+  {
+   "ans": 30,
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요. 질문은 두 번 들려줘요.",
+   "key": "q10",
+   "part": 4,
+   "points": [
+    "Training이라고 적힌 세 개를 모두 찾기 (10:30, 2:00, 3:00)",
+    "개수부터 말하고 시작 (There are three training sessions.)",
+    "시간·주제·진행자를 한 문장에 담기",
+    "First, Then, Finally로 연결해 30초 안에 끝내기"
+   ],
+   "prep": 3,
+   "q": "I'd like to prepare for the training sessions. Could you give me all the details about the training sessions on the schedule?",
+   "sample": "Sure. There are three training sessions. First, from 10:30 a.m. to 12 p.m., Victor Shaw will lead a session on using company software. Then, from 2 to 3 p.m., there will be a session on data security with Fiona Reeves. Finally, from 3 to 4:30 p.m., Emily Frost will lead a session on customer service.",
+   "title": "Q10 · 제공된 정보로 답하기",
+   "twice": true
+  },
+  {
+   "ans": 60,
+   "dir": "질문에 대한 의견을 이유와 예시를 들어 말하세요.",
+   "key": "q11",
+   "part": 5,
+   "points": [
+    "첫 문장에 하나를 분명히 고르기 (I prefer to work ...)",
+    "이유 2개를 First, Second로 나누기",
+    "For example로 내 경험을 꼭 넣기: 언제 → 무슨 문제 → 결과, 과거 시제로",
+    "For these reasons, ...로 마무리하며 60초 채우기"
+   ],
+   "prep": 45,
+   "q": "When you have an important project at work, do you prefer to work on it alone or as part of a team? Give specific reasons and examples to support your opinion.",
+   "sample": "I prefer to work on an important project as part of a team. First, team members have different skills, so we can solve problems faster. Second, we can check each other's work and make fewer mistakes. For example, last year I worked on a big project with three coworkers. At first, I had a problem with the data, and I couldn't fix it alone. However, one of my coworkers found the cause in an hour, and we finished the project on time. Of course, working alone can be quieter, but it is hard to do everything by myself. For these reasons, I prefer to work as part of a team.",
+   "title": "Q11 · 의견 제시하기"
+  }
+ ],
+ "info": {
+  "rows": [
+   {
+    "d": "Welcome Breakfast (Cafeteria)",
+    "t": "9:00–9:30 a.m."
+   },
+   {
+    "d": "Speech: Our Company History (Martin Cole, CEO)",
+    "t": "9:30–10:30 a.m."
+   },
+   {
+    "d": "Training: Using Company Software (Victor Shaw)",
+    "t": "10:30 a.m.–12:00 p.m."
+   },
+   {
+    "d": "Lunch with Team Leaders (Cafeteria)",
+    "t": "12:00–1:00 p.m."
+   },
+   {
+    "d": "Office Tour — CANCELED",
+    "t": "1:00–2:00 p.m."
+   },
+   {
+    "d": "Training: Data Security (Fiona Reeves)",
+    "t": "2:00–3:00 p.m."
+   },
+   {
+    "d": "Training: Customer Service (Emily Frost)",
+    "t": "3:00–4:30 p.m."
+   }
+  ],
+  "sub": "Monday, January 18 · Main Office, Training Room A · Free for all new employees (lunch provided)",
+  "title": "Crestview Software: New Employee Orientation"
+ }
+}

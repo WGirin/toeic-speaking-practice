@@ -10,3 +10,5 @@ Q3·Q4 사진 묘사 문제의 사진은 모두 Unsplash License(무료 사용, 
 - photos/train_station.jpg: David Kristianto / Unsplash, https://unsplash.com/photos/O3tFAuxf0CQ
 - photos/park_picnic.jpg: Vitaly Gariev / Unsplash, https://unsplash.com/photos/TZzGv37JzXE
 - photos/supermarket_produce.jpg: proudlyswazi / Unsplash, https://unsplash.com/photos/Z3eWeJkthM4
+- photos/library_table.jpg: Fer Troulik / Unsplash, https://unsplash.com/photos/ct1NZSUSWUc
+- photos/restaurant_kitchen.jpg: Yanhao Fang / Unsplash, https://unsplash.com/photos/rHjzjwxDP2g
