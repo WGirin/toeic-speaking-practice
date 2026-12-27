@@ -1,0 +1,127 @@
+{
+ "id": "20261227",
+ "date": "2026-12-27",
+ "items": [
+  {
+   "ans": 45,
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "key": "q01",
+   "part": 1,
+   "passage": "Are you moving to a new home this year? Let Evergreen Moving Services do the heavy lifting for you. Our experienced drivers will pack, load, and deliver your furniture safely and on time. We serve customers in Fairfield, Riverton, and Cedar Grove, seven days a week. Reserve your moving date before February fifth, and you will receive fifteen free boxes. For a free price estimate, call us or visit our website today.",
+   "points": [
+    "v(moving, Evergreen, heavy, drivers, deliver, serve)는 윗니를 아랫입술에 대고, b로 내지 않기",
+    "f(lifting, furniture, Fairfield, February fifth, fifteen free)를 p로 내지 않기",
+    "첫 문장은 Are you로 묻는 질문이라 끝을 올리기",
+    "나열(pack ↗, load ↗, and deliver ↘ / Fairfield ↗, Riverton ↗, and Cedar Grove ↘) 억양"
+   ],
+   "prep": 45,
+   "sample": "Are you moving to a new home this year?↗ / Let Evergreen Moving Services / do the heavy lifting for you.↘ / Our experienced drivers / will pack,↗ / load,↗ / and deliver↘ your furniture / safely and on time.↘ / We serve customers in Fairfield,↗ / Riverton,↗ / and Cedar Grove,↘ / seven days a week.↘",
+   "title": "Q1 · 소리 내어 읽기"
+  },
+  {
+   "ans": 30,
+   "dir": "화면의 사진을 최대한 자세히 묘사하세요.",
+   "key": "q03",
+   "part": 2,
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken at a flower shop.)",
+    "사람 → 사물 → 배경 순서로 6문장 정도, 30초 채우기",
+    "is handing, is holding, is standing처럼 동사를 끝까지 완성",
+    "마지막에 느낌 한 문장 (It seems like ...)"
+   ],
+   "prep": 45,
+   "sample": "This picture was taken at a flower shop. On the left, a woman wearing a headscarf and a white shirt is handing some flowers to a man. The man is wearing a beige shirt, and he is holding a plastic bag. Behind him, another woman with a patterned scarf is standing. In the background, there is a large sign that says 'Florist'. In front of them, there are many flowers in buckets and vases. It seems like the man is buying flowers for someone special.",
+   "sceneText": "꽃집 앞이에요. 왼쪽에서 머리에 스카프를 두르고 흰 옷을 입은 직원이 꽃을 한 다발 집어 남자 손님에게 건네고 있어요. 남자는 베이지색 셔츠를 입고 비닐봉지를 들고 있어요. 그 뒤에는 무늬 스카프를 두른 다른 여자가 서 있어요. 뒤쪽에는 FLORIST라고 쓴 큰 간판이 있고, 앞쪽에는 꽃이 담긴 통과 꽃병들이 놓여 있어요.",
+   "title": "Q3 · 사진 묘사하기",
+   "photo": {
+    "src": "photos/flower_shop.jpg",
+    "credit": "Photo: Ritupon Baishya / Unsplash",
+    "link": "https://unsplash.com/photos/034xKjIfUko",
+    "desc": "꽃집 앞이에요. 왼쪽에서 머리에 스카프를 두르고 흰 옷을 입은 직원이 꽃을 한 다발 집어 남자 손님에게 건네고 있어요. 남자는 베이지색 셔츠를 입고 비닐봉지를 들고 있어요. 그 뒤에는 무늬 스카프를 두른 다른 여자가 서 있어요. 뒤쪽에는 FLORIST라고 쓴 큰 간판이 있고, 앞쪽에는 꽃이 담긴 통과 꽃병들이 놓여 있어요.",
+    "sample": "This picture was taken at a flower shop. On the left, a woman wearing a headscarf and a white shirt is handing some flowers to a man. The man is wearing a beige shirt, and he is holding a plastic bag. Behind him, another woman with a patterned scarf is standing. In the background, there is a large sign that says 'Florist'. In front of them, there are many flowers in buckets and vases. It seems like the man is buying flowers for someone special."
+   }
+  },
+  {
+   "ans": 30,
+   "ctx": "Imagine that a Canadian marketing firm is doing research in your country. You have agreed to participate in a telephone interview about giving gifts.",
+   "dir": "상황을 듣고 질문에 답하세요.",
+   "key": "q07",
+   "part": 3,
+   "points": [
+    "첫 문장에 바로 입장 (I prefer to give ...)",
+    "이유 두 개를 First, Second로 나누기",
+    "이유는 because나 so로 앞 문장에 이어 붙이기 (Because로 새 문장 시작하지 않기)",
+    "예시는 과거 시제로 (last year I gave ...), my 빠뜨리지 않기 (my friend)"
+   ],
+   "prep": 3,
+   "q": "When you give a gift to a friend, do you prefer to give a gift card or a present that you chose yourself? Why?",
+   "sample": "I prefer to give a present that I chose myself. First, it feels more special because my friend knows that I spent time thinking about it. Second, a present can be a good memory, so my friend can remember me when they use it. For example, last year I gave my friend a coffee cup for their birthday, and they still use it every day. That's why I prefer to choose a present myself.",
+   "title": "Q7 · 질문에 답하기"
+  },
+  {
+   "ans": 30,
+   "ctx": "Hi, I'm interested in seeing some performances at your theater in February. I'd like to get some information about the schedule.",
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요. 질문은 두 번 들려줘요.",
+   "key": "q10",
+   "part": 4,
+   "points": [
+    "Concert라고 적힌 세 개(2월 5일, 13일, 20일)를 모두 찾기",
+    "20일 기타 콘서트 취소 안내 (has been canceled)",
+    "요일·날짜·시간·공연·출연자를 한 문장에 담기",
+    "날짜는 서수로 읽기 (February fifth, thirteenth, twentieth)"
+   ],
+   "prep": 3,
+   "q": "I really enjoy live music. Could you give me all the details about the concerts on the schedule?",
+   "read": 45,
+   "sample": "Sure. There are two concerts you can see in February. First, on Friday, February 5th, The Blue River Band will give a jazz concert at 7:30 p.m. Then, on Saturday, February 13th, there will be a piano concert by Vera Collins at 7 p.m. Please note that the guitar concert with Ryan Foster on February 20th has been canceled.",
+   "title": "Q10 · 제공된 정보로 답하기",
+   "twice": true
+  },
+  {
+   "ans": 60,
+   "dir": "질문에 대한 의견을 이유와 예시를 들어 말하세요.",
+   "key": "q11",
+   "part": 5,
+   "points": [
+    "첫 문장에 셋 중 하나를 분명히 고르기",
+    "이유 2개를 First, Second로 나누기",
+    "For example로 내 경험을 꼭 넣기: 언제 → 무슨 일 → 결과, 과거 시제로",
+    "For these reasons, ...로 마무리하며 60초 채우기"
+   ],
+   "prep": 45,
+   "q": "Which of the following is the best way for a company to attract new customers: offering discounts, advertising on social media, or providing excellent customer service? Give specific reasons and examples to support your opinion.",
+   "sample": "I think providing excellent customer service is the best way to attract new customers. First, satisfied customers tell their friends and family about the company. Second, people trust a real experience more than an advertisement. For example, last year my washing machine stopped working, and I called the service center. A technician came the next day and fixed it quickly. I was so happy that I told my friend about it, and my friend bought a product from the same company. Of course, discounts can bring in many people, but they may leave when the discount ends. For these reasons, I think excellent customer service is the best way.",
+   "title": "Q11 · 의견 제시하기"
+  }
+ ],
+ "info": {
+  "rows": [
+   {
+    "d": "Jazz Concert (The Blue River Band)",
+    "t": "Fri, Feb 5, 7:30 p.m."
+   },
+   {
+    "d": "Children's Play: The Lost Kite (Maple Street Players)",
+    "t": "Sat, Feb 6, 2:00 p.m."
+   },
+   {
+    "d": "Comedy Show (Frank Nolan)",
+    "t": "Fri, Feb 12, 8:00 p.m."
+   },
+   {
+    "d": "Piano Concert (Vera Collins)",
+    "t": "Sat, Feb 13, 7:00 p.m."
+   },
+   {
+    "d": "Modern Dance Performance (Velocity Dance Company)",
+    "t": "Sun, Feb 14, 3:00 p.m."
+   },
+   {
+    "d": "Guitar Concert (Ryan Foster) — CANCELED",
+    "t": "Sat, Feb 20, 6:30 p.m."
+   }
+  ],
+  "sub": "February 5–20 · 210 Mill Road · Tickets: $20 (students: $12)",
+  "title": "Silver Creek Theater: February Performance Schedule"
+ }
+}
