@@ -1,0 +1,131 @@
+{
+ "id": "20261228",
+ "date": "2026-12-28",
+ "items": [
+  {
+   "ans": 45,
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "key": "q01",
+   "part": 1,
+   "passage": "Welcome back to Healthy Living, the radio program that helps you feel your best. I'm your host, Vanessa Ford. This evening, we will be discussing simple ways to improve your sleep. Our first visitor is Doctor Philip Rivers, who has written several books on rest, stress, and nutrition. If you have questions for Doctor Rivers, please call us after the break. But first, here is a message from our sponsors.",
+   "points": [
+    "v(Living, Vanessa, evening, improve, visitor, Rivers, several)는 윗니를 아랫입술에 대고, b로 내지 않기",
+    "f(feel, Ford, first, after)와 Philip의 끝 p를 구분하기 (Philip의 Ph는 f 소리)",
+    "helps, ways, books와 Rivers, questions의 끝소리를 빠뜨리지 않기",
+    "나열(rest ↗, stress ↗, and nutrition ↘) 억양"
+   ],
+   "prep": 45,
+   "sample": "Welcome back to Healthy Living,↗ / the radio program / that helps you feel your best.↘ / I'm your host,↗ / Vanessa Ford.↘ / This evening,↗ / we will be discussing simple ways / to improve your sleep.↘ / Our first visitor is Doctor Philip Rivers,↗ / who has written several books / on rest,↗ / stress,↗ / and nutrition.↘",
+   "title": "Q1 · 소리 내어 읽기"
+  },
+  {
+   "ans": 30,
+   "dir": "화면의 사진을 최대한 자세히 묘사하세요.",
+   "key": "q03",
+   "part": 2,
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken in a barbershop.)",
+    "이발사(안경, 검은 티셔츠, 빗과 분무기) → 손님(검은 가운) → 거울 → 벽돌 벽 순서",
+    "is cutting, is spraying, is sitting처럼 동사를 끝까지 완성",
+    "마지막에 느낌 한 문장 (It seems like ...)"
+   ],
+   "prep": 45,
+   "sample": "This picture was taken in a barbershop. On the right, a young man with glasses is cutting a customer's hair. He is wearing a black T-shirt, and he is holding a comb and a spray bottle. He is spraying water on the customer's hair. The customer is sitting in a chair and wearing a black cape. In front of them, there is a large mirror, and I can see another customer in it. In the background, there is a red brick wall with bright lights. It seems like a stylish and busy barbershop.",
+   "sceneText": "이발소 안. 오른쪽에 안경을 쓰고 검은 티셔츠를 입은 남자 이발사가 빗과 분무기를 들고 손님 머리에 물을 뿌리고 있음. 앞쪽 손님은 검은 가운을 두르고 뒷모습만 보임. 큰 거울에 다른 손님 얼굴이 비치고, 뒤쪽은 붉은 벽돌 벽과 밝은 조명.",
+   "title": "Q3 · 사진 묘사하기",
+   "photo": {
+    "src": "photos/hair_salon.jpg",
+    "credit": "Photo: its dilman / Unsplash",
+    "link": "https://unsplash.com/photos/AyBIMSTku5Q",
+    "desc": "이발소 안. 오른쪽에 안경을 쓰고 검은 티셔츠를 입은 남자 이발사가 빗과 분무기를 들고 손님 머리에 물을 뿌리고 있음. 앞쪽 손님은 검은 가운을 두르고 뒷모습만 보임. 큰 거울에 다른 손님 얼굴이 비치고, 뒤쪽은 붉은 벽돌 벽과 밝은 조명.",
+    "sample": "This picture was taken in a barbershop. On the right, a young man with glasses is cutting a customer's hair. He is wearing a black T-shirt, and he is holding a comb and a spray bottle. He is spraying water on the customer's hair. The customer is sitting in a chair and wearing a black cape. In front of them, there is a large mirror, and I can see another customer in it. In the background, there is a red brick wall with bright lights. It seems like a stylish and busy barbershop."
+   }
+  },
+  {
+   "ans": 30,
+   "ctx": "Imagine that an American marketing firm is doing research in your country. You have agreed to participate in a telephone interview about listening to music.",
+   "dir": "상황을 듣고 질문에 답하세요.",
+   "key": "q07",
+   "part": 3,
+   "points": [
+    "첫 문장에 바로 입장 (Yes, I think it is a good idea to ...)",
+    "이유 두 개를 First, Second로 나누기",
+    "이유는 because나 so로 앞 문장에 이어 붙이기 (Because로 새 문장 시작하지 않기)",
+    "예시는 과거 시제로 (last week I listened to ...), my 빠뜨리지 않기 (my desk, my report)"
+   ],
+   "prep": 3,
+   "q": "Do you think it is a good idea to listen to music while working or studying? Why or why not?",
+   "sample": "Yes, I think it is a good idea to listen to music while working. First, music helps me relax, so I feel less stressed when I have a lot of work. Second, I can focus better because I don't hear the noise around me. For example, last week I had to finish a long report, and I listened to quiet piano music at my desk. I finished my report earlier than I expected. That's why I think it is a good idea.",
+   "title": "Q7 · 질문에 답하기"
+  },
+  {
+   "ans": 30,
+   "ctx": "Hi, I'm planning to attend the digital marketing conference in March, but I can't find the schedule. I was hoping you could answer some questions for me.",
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요. 질문은 두 번 들려줘요.",
+   "key": "q10",
+   "part": 4,
+   "points": [
+    "Social Media라고 적힌 세 개(10:30, 2:00, 3:00)를 모두 찾기",
+    "2시 Laura Finch 강의 취소 안내 (has been canceled)",
+    "시간·종류(workshop, group discussion)·주제·진행자를 한 문장에 담기",
+    "First, Then으로 연결해 30초 안에 끝내기"
+   ],
+   "prep": 3,
+   "q": "I'm in charge of my company's social media accounts. Could you give me all the details about the sessions that deal with social media?",
+   "read": 45,
+   "sample": "Sure. There are two sessions on social media that you can attend. First, from 10:30 a.m. to 12 p.m., Brian Cooper will lead a workshop on making short videos for social media. Then, from 3 to 4 p.m., there will be a group discussion on answering customers on social media, led by Paul Rivera. Please note that the 2 p.m. lecture on advertising on social media has been canceled.",
+   "title": "Q10 · 제공된 정보로 답하기",
+   "twice": true
+  },
+  {
+   "ans": 60,
+   "dir": "질문에 대한 의견을 이유와 예시를 들어 말하세요.",
+   "key": "q11",
+   "part": 5,
+   "points": [
+    "첫 문장에 agree/disagree 분명히",
+    "이유 2개를 First, Second로 나누기",
+    "For example로 내 경험을 꼭 넣기: 언제 → 무슨 일 → 결과, 과거 시제로",
+    "For these reasons, ...로 마무리하며 60초 채우기"
+   ],
+   "prep": 45,
+   "q": "Do you agree or disagree with the following statement? Smartphones have improved the way people communicate with their friends and family. Give specific reasons and examples to support your opinion.",
+   "sample": "I agree that smartphones have improved the way people communicate with their friends and family. First, we can contact each other at any time, even when we are far away. Second, we can share photos and videos, so we feel closer. For example, last year my friend moved to Canada for work. At first, I was sad because we couldn't meet. However, we made video calls every weekend, and my friend showed me their new house. Thanks to our smartphones, we stayed close. Of course, some people look at their phones too much during dinner, but I think the benefits are greater. For these reasons, I agree with the statement.",
+   "title": "Q11 · 의견 제시하기"
+  }
+ ],
+ "info": {
+  "rows": [
+   {
+    "d": "Registration and Coffee",
+    "t": "9:00–9:30 a.m."
+   },
+   {
+    "d": "Keynote Speech: The Future of Online Shopping (Amy Lawson)",
+    "t": "9:30–10:30 a.m."
+   },
+   {
+    "d": "Workshop: Making Short Videos for Social Media (Brian Cooper)",
+    "t": "10:30 a.m.–12:00 p.m."
+   },
+   {
+    "d": "Lunch (Garden Restaurant)",
+    "t": "12:00–1:00 p.m."
+   },
+   {
+    "d": "Lecture: Understanding Young Customers (Steven Hale)",
+    "t": "1:00–2:00 p.m."
+   },
+   {
+    "d": "Lecture: Advertising on Social Media (Laura Finch) — CANCELED",
+    "t": "2:00–3:00 p.m."
+   },
+   {
+    "d": "Group Discussion: Answering Customers on Social Media (Paul Rivera)",
+    "t": "3:00–4:00 p.m."
+   }
+  ],
+  "sub": "Friday, March 19 · Westbrook Hotel, Grand Ballroom · Fee: $80 (lunch included)",
+  "title": "Westbrook Digital Marketing Conference"
+ }
+}
