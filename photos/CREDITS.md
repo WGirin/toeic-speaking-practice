@@ -14,3 +14,4 @@ Q3·Q4 사진 묘사 문제의 사진은 모두 Unsplash License(무료 사용, 
 - photos/restaurant_kitchen.jpg: Yanhao Fang / Unsplash, https://unsplash.com/photos/rHjzjwxDP2g
 - photos/flower_shop.jpg: Ritupon Baishya / Unsplash, https://unsplash.com/photos/034xKjIfUko
 - photos/hair_salon.jpg: its dilman / Unsplash, https://unsplash.com/photos/AyBIMSTku5Q
+- photos/construction_site.jpg: RONNAKORN TRIRAGANON / Unsplash, https://unsplash.com/photos/IvEYfb-3B70

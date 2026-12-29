@@ -1,0 +1,131 @@
+{
+ "id": "20261229",
+ "date": "2026-12-29",
+ "items": [
+  {
+   "ans": 45,
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "key": "q01",
+   "part": 1,
+   "passage": "Good evening, everyone, and welcome to the Lakeside Business Awards. My name is Theresa Vaughn, and I will be your host. Tonight, we will honor three local companies for their excellent service, creative designs, and positive effects on our community. First, however, please enjoy a delicious dinner prepared by Chef Rafael Rivas. After dessert, we will announce the winners. Now, let's give a warm welcome to our first speaker, Mayor Steven Foley.",
+   "points": [
+    "끝소리 z(Awards, companies, designs, winners)를 s로 내지 않기",
+    "v(evening, Vaughn, service, creative, positive, Rivas, Steven)는 윗니를 아랫입술에 대고, b로 내지 않기",
+    "f(first, Chef, Rafael, effects, Foley)를 p로 내지 않기. Theresa의 Th는 t 소리",
+    "나열(excellent service ↗, creative designs ↗, and positive effects ↘) 억양"
+   ],
+   "prep": 45,
+   "sample": "Good evening, everyone,↗ / and welcome to the Lakeside Business Awards.↘ / My name is Theresa Vaughn,↗ / and I will be your host.↘ / Tonight,↗ / we will honor three local companies / for their excellent service,↗ / creative designs,↗ / and positive effects↘ on our community.↘",
+   "title": "Q1 · 소리 내어 읽기"
+  },
+  {
+   "ans": 30,
+   "dir": "화면의 사진을 최대한 자세히 묘사하세요.",
+   "key": "q03",
+   "part": 2,
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken at a construction site.)",
+    "두 사람 → 옷차림(안전모, 안전 조끼, 셔츠 색) → 클립보드 → 배경 순서로 6문장 이상",
+    "is holding, are wearing처럼 be동사 + -ing를 끝까지 완성",
+    "마지막에 느낌 한 문장 (It seems like ...)"
+   ],
+   "prep": 45,
+   "sample": "This picture was taken at a construction site. Two men are standing next to each other. They are both wearing white hard hats and bright yellow safety vests. The man on the left is wearing an orange shirt, and he is looking down at the papers. The man on the right is wearing a green checked shirt, and he is holding a yellow clipboard. In front of them, there is a large concrete block. In the background, I can see some building materials and trees. It seems like they are checking the plan for today's work.",
+   "sceneText": "공사 현장. 흰 안전모와 형광 안전 조끼를 입은 남자 작업자 두 명이 나란히 서 있음. 왼쪽 사람은 주황색 셔츠를 입고 손을 모은 채 서류를 내려다보고, 오른쪽 사람은 초록 체크무늬 셔츠를 입고 노란 클립보드를 들고 있음. 오른쪽 아래에 콘크리트 블록, 뒤쪽은 흐릿한 건축 자재와 나무.",
+   "title": "Q3 · 사진 묘사하기",
+   "photo": {
+    "src": "photos/construction_site.jpg",
+    "credit": "Photo: RONNAKORN TRIRAGANON / Unsplash",
+    "link": "https://unsplash.com/photos/IvEYfb-3B70",
+    "desc": "공사 현장. 흰 안전모와 형광 안전 조끼를 입은 남자 작업자 두 명이 나란히 서 있음. 왼쪽 사람은 주황색 셔츠를 입고 손을 모은 채 서류를 내려다보고, 오른쪽 사람은 초록 체크무늬 셔츠를 입고 노란 클립보드를 들고 있음. 오른쪽 아래에 콘크리트 블록, 뒤쪽은 흐릿한 건축 자재와 나무.",
+    "sample": "This picture was taken at a construction site. Two men are standing next to each other. They are both wearing white hard hats and bright yellow safety vests. The man on the left is wearing an orange shirt, and he is looking down at the papers. The man on the right is wearing a green checked shirt, and he is holding a yellow clipboard. In front of them, there is a large concrete block. In the background, I can see some building materials and trees. It seems like they are checking the plan for today's work."
+   }
+  },
+  {
+   "ans": 30,
+   "ctx": "Imagine that an Australian marketing firm is doing research in your country. You have agreed to participate in a telephone interview about coffee shops.",
+   "dir": "상황을 듣고 질문에 답하세요.",
+   "key": "q07",
+   "part": 3,
+   "points": [
+    "첫 문장에 하나를 바로 고르기 (The atmosphere is most important to me ...)",
+    "이유 하나를 because나 so로 끝까지 완성하기 (Because로 새 문장 시작하지 않기)",
+    "예시 한 문장을 과거 시제로 붙이기 (last weekend I went to ...)",
+    "my 빠뜨리지 않기 (my house, my book)"
+   ],
+   "prep": 3,
+   "q": "Which of the following is most important to you when choosing a coffee shop: the price, the location, or the atmosphere? Why?",
+   "sample": "The atmosphere is most important to me when choosing a coffee shop. First, I usually stay there for an hour or two, so I want a quiet and comfortable place. Second, I can relax better when the music and the lighting are nice. For example, last weekend I went to a small coffee shop near my house, and it was very quiet. I read my book there for two hours and felt great. That's why I choose the atmosphere.",
+   "title": "Q7 · 질문에 답하기"
+  },
+  {
+   "ans": 30,
+   "ctx": "Hi, I signed up for the Green Valley Day Tour in April, but I can't find the schedule. I was hoping you could answer some questions for me.",
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요. 질문은 두 번 들려줘요.",
+   "key": "q10",
+   "part": 4,
+   "points": [
+    "먹고 마시는 일정 네 개(11:00, 12:30, 2:00, 3:15)를 모두 찾기",
+    "2시 초콜릿 시식 취소 안내 (has been canceled)",
+    "시간·활동·장소를 한 문장에 담기",
+    "First, Then, Finally로 연결해 30초 안에 끝내기"
+   ],
+   "prep": 3,
+   "q": "I really enjoy trying local food and drinks. Could you give me all the details about the activities that include food or drinks?",
+   "read": 45,
+   "sample": "Sure. There are three activities that include food or drinks. First, from 11 a.m. to 12 p.m., there will be a cheese-making class at Silver Farm. Then, from 12:30 to 1:30 p.m., you will have a local seafood lunch at Riverside Restaurant. Finally, from 3:15 to 4:15 p.m., there will be a tea tasting at Thornton Tea House. Please note that the 2 p.m. chocolate tasting has been canceled.",
+   "title": "Q10 · 제공된 정보로 답하기",
+   "twice": true
+  },
+  {
+   "ans": 60,
+   "dir": "질문에 대한 의견을 이유와 예시를 들어 말하세요.",
+   "key": "q11",
+   "part": 5,
+   "points": [
+    "첫 문장에 하나를 분명히 고르기 (I prefer to take a class ...)",
+    "이유 2개를 First, Second로 나누기",
+    "For example, 로 시작하는 내 경험을 꼭 넣기: 언제 → 무슨 문제 → 결과, 과거 시제로",
+    "For these reasons, ...로 마무리하며 60초 채우기"
+   ],
+   "prep": 45,
+   "q": "When learning a new skill, do you prefer to take a class with a teacher or to learn on your own by watching online videos? Give specific reasons and examples to support your opinion.",
+   "sample": "I prefer to take a class with a teacher when I learn a new skill. First, a teacher can correct my mistakes right away. Second, I study more regularly because there is a fixed schedule. For example, two years ago I tried to learn how to swim by watching online videos. I practiced for a month, but I couldn't breathe correctly. Then, I took a class, and my teacher fixed my problem on the first day. After a few weeks, I was able to swim well. Of course, online videos are cheaper, but I learn much faster with a teacher. For these reasons, I prefer to take a class.",
+   "title": "Q11 · 의견 제시하기"
+  }
+ ],
+ "info": {
+  "rows": [
+   {
+    "d": "Bus Departs from Central Station",
+    "t": "8:30 a.m."
+   },
+   {
+    "d": "Old Village Walking Tour (Guide: Ruth Palmer)",
+    "t": "10:00–11:00 a.m."
+   },
+   {
+    "d": "Cheese-Making Class (Silver Farm)",
+    "t": "11:00 a.m.–12:00 p.m."
+   },
+   {
+    "d": "Lunch: Local Seafood (Riverside Restaurant)",
+    "t": "12:30–1:30 p.m."
+   },
+   {
+    "d": "Chocolate Tasting (Velvet Chocolate Factory) — CANCELED",
+    "t": "2:00–3:00 p.m."
+   },
+   {
+    "d": "Tea Tasting (Thornton Tea House)",
+    "t": "3:15–4:15 p.m."
+   },
+   {
+    "d": "Bus Returns to Central Station",
+    "t": "5:00 p.m."
+   }
+  ],
+  "sub": "Saturday, April 10 · Meeting point: Central Station, Gate 3 · Price: $65 (lunch included)",
+  "title": "Green Valley Day Tour"
+ }
+}
