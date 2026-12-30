@@ -1,0 +1,127 @@
+{
+ "id": "20261230",
+ "date": "2026-12-30",
+ "items": [
+  {
+   "ans": 45,
+   "dir": "화면의 지문을 소리 내어 읽으세요.",
+   "key": "q01",
+   "part": 1,
+   "passage": "Are you ready to start the new year with a fresh goal? Then join Victory Fitness Center, now open on Forest Avenue. We offer modern machines, daily exercise classes, and private lessons for visitors of all levels. Our friendly trainers will help you build healthy habits. This week only, new members receive five free lessons and a sports bag. To reserve a visit, stop by our front desk or call us today!",
+   "points": [
+    "끝소리 z(machines, classes, lessons, visitors, levels, trainers, members)를 s로 내지 않기",
+    "v(Victory, Avenue, private, visitors, levels, receive, five)는 윗니를 아랫입술에 대고, b로 내지 않기",
+    "f(fresh, Fitness, Forest, offer, friendly, free, front)를 p로 내지 않기",
+    "첫 문장은 질문이라 끝을 올리고, 나열(modern machines ↗, daily exercise classes ↗, and private lessons ↘) 억양 지키기"
+   ],
+   "prep": 45,
+   "sample": "Are you ready to start the new year / with a fresh goal?↗ / Then join Victory Fitness Center,↗ / now open on Forest Avenue.↘ / We offer modern machines,↗ / daily exercise classes,↗ / and private lessons↘ / for visitors of all levels.↘",
+   "title": "Q1 · 소리 내어 읽기"
+  },
+  {
+   "ans": 30,
+   "dir": "화면의 사진을 최대한 자세히 묘사하세요.",
+   "key": "q03",
+   "part": 2,
+   "points": [
+    "장소 한 문장으로 시작 (This picture was taken on a busy city street.)",
+    "음악가(모자, 셔츠, 기타, 마이크) → 옆 여자 → 뒤쪽 사람들 → 건물 순서로 6문장",
+    "is playing, is singing, are walking처럼 be동사 + -ing를 끝까지 완성",
+    "마지막에 느낌 한 문장 (It seems like ...)"
+   ],
+   "prep": 45,
+   "sample": "This picture was taken on a busy city street. In the middle, a street musician is sitting and playing the guitar. He is wearing a green knit hat and a checked shirt, and he is singing into a microphone. On the right, a woman wearing a colorful shawl is sitting next to him. Behind them, many people are walking by, and some of them are watching the performance. In the background, I can see brick buildings, some street signs, and a wall with graffiti. It seems like a lively afternoon in the city.",
+   "sceneText": "도시의 거리. 가운데에 녹색 니트 모자와 체크무늬 셔츠를 입은 남자가 앉아서 기타를 치며 마이크에 대고 노래하고 있음. 오른쪽에 숄을 두른 여자가 앉아 있고, 뒤쪽에서 여러 사람이 걸어가거나 연주를 보고 있음. 배경은 벽돌 건물, 낙서가 있는 벽, 표지판.",
+   "title": "Q3 · 사진 묘사하기",
+   "photo": {
+    "src": "photos/street_musician.jpg",
+    "credit": "Photo: Diane Picchiottino / Unsplash",
+    "link": "https://unsplash.com/photos/F1-KK9u5HJk",
+    "desc": "도시의 거리. 가운데에 녹색 니트 모자와 체크무늬 셔츠를 입은 남자가 앉아서 기타를 치며 마이크에 대고 노래하고 있음. 오른쪽에 숄을 두른 여자가 앉아 있고, 뒤쪽에서 여러 사람이 걸어가거나 연주를 보고 있음. 배경은 벽돌 건물, 낙서가 있는 벽, 표지판.",
+    "sample": "This picture was taken on a busy city street. In the middle, a street musician is sitting and playing the guitar. He is wearing a green knit hat and a checked shirt, and he is singing into a microphone. On the right, a woman wearing a colorful shawl is sitting next to him. Behind them, many people are walking by, and some of them are watching the performance. In the background, I can see brick buildings, some street signs, and a wall with graffiti. It seems like a lively afternoon in the city."
+   }
+  },
+  {
+   "ans": 30,
+   "ctx": "Imagine that a British marketing firm is doing research in your country. You have agreed to participate in a telephone interview about taking photographs.",
+   "dir": "상황을 듣고 질문에 답하세요.",
+   "key": "q07",
+   "part": 3,
+   "points": [
+    "첫 문장에 하나를 바로 고르기 (I prefer to take photographs with ...)",
+    "이유 하나를 because나 so로 끝까지 완성하기 (Because로 새 문장 시작하지 않기)",
+    "예시 한 문장을 과거 시제로 붙이기 (last month I took ...)",
+    "my 빠뜨리지 않기 (my phone, my family)"
+   ],
+   "prep": 3,
+   "q": "Do you prefer to take photographs with a smartphone or with a camera? Why?",
+   "sample": "I prefer to take photographs with a smartphone. First, I always carry my phone, so I can take a picture at any time. Second, it is easy to share my photos because I can send them right away. For example, last month I saw a beautiful sunset on my way home. I took a picture with my phone and sent it to my family in a few seconds. That's why I prefer to use a smartphone.",
+   "title": "Q7 · 질문에 답하기"
+  },
+  {
+   "ans": 30,
+   "ctx": "Hi, this is Laura Jensen, the new manager of the marketing department. I'm calling about the meeting room reservations for May 3rd.",
+   "dir": "일정표를 보고 전화 건 사람의 질문에 답하세요. 질문은 두 번 들려줘요.",
+   "key": "q10",
+   "part": 4,
+   "points": [
+    "Marketing Department라고 적힌 세 개(10:00, 1:00, 3:30)를 모두 찾기",
+    "1시 런던 사무소 화상 회의 취소 안내 (has been canceled)",
+    "시간·회의 이름·방 번호를 한 문장에 담기",
+    "방 번호는 한 자리씩 읽기 (Room five oh three)"
+   ],
+   "prep": 3,
+   "q": "I'd like to check the rooms that my department is using. Could you give me all the details about the reservations made by the marketing department?",
+   "read": 45,
+   "sample": "Sure. There are two marketing department reservations on May 3rd. First, from 10 to 11:30 a.m., there will be a product design review in Room 503. Then, from 3:30 to 5 p.m., there will be a customer survey presentation in Room 505. Please note that the 1 p.m. video conference with the London office in Room 504 has been canceled.",
+   "title": "Q10 · 제공된 정보로 답하기",
+   "twice": true
+  },
+  {
+   "ans": 60,
+   "dir": "질문에 대한 의견을 이유와 예시를 들어 말하세요.",
+   "key": "q11",
+   "part": 5,
+   "points": [
+    "첫 문장에 I agree / I disagree를 또렷하게 (disagree는 dis를 분명히)",
+    "이유 2개를 First, Second로 나누기",
+    "For example, 로 시작하는 경험을 꼭 넣기: 언제 → 무슨 일 → 결과, 과거 시제로",
+    "For these reasons, ...로 마무리하며 60초 채우기"
+   ],
+   "prep": 45,
+   "q": "Do you agree or disagree with the following statement? It is a good idea for university students to have a part-time job while they are studying. Give specific reasons and examples to support your opinion.",
+   "sample": "I agree that it is a good idea for university students to have a part-time job. First, they can learn useful skills, such as communication and time management. Second, they can understand the value of money. For example, when I was a university student, I worked at a small restaurant on weekends. At first, I was nervous when I talked to customers. However, after a few months, I became more confident, and this experience helped me in my first job interview. Of course, students may have less time to study, but they can work only a few hours a week. For these reasons, I agree with the statement.",
+   "title": "Q11 · 의견 제시하기"
+  }
+ ],
+ "info": {
+  "rows": [
+   {
+    "d": "Budget Meeting, Room 501 (Finance Department)",
+    "t": "9:00–10:00 a.m."
+   },
+   {
+    "d": "Product Design Review, Room 503 (Marketing Department)",
+    "t": "10:00–11:30 a.m."
+   },
+   {
+    "d": "Job Interviews, Room 502 (Human Resources Department)",
+    "t": "11:30 a.m.–12:30 p.m."
+   },
+   {
+    "d": "Video Conference with London Office, Room 504 (Marketing Department) — CANCELED",
+    "t": "1:00–2:00 p.m."
+   },
+   {
+    "d": "Safety Training, Room 501 (Human Resources Department)",
+    "t": "2:00–3:00 p.m."
+   },
+   {
+    "d": "Customer Survey Presentation, Room 505 (Marketing Department)",
+    "t": "3:30–5:00 p.m."
+   }
+  ],
+  "sub": "Monday, May 3 · Fifth Floor · Free for all departments (reserve at the front desk)",
+  "title": "Hillcrest Tower: Meeting Room Reservations"
+ }
+}
