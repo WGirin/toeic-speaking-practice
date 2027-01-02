@@ -18,3 +18,5 @@ Q3·Q4 사진 묘사 문제의 사진은 모두 Unsplash License(무료 사용, 
 - photos/street_musician.jpg: Diane Picchiottino / Unsplash, https://unsplash.com/photos/F1-KK9u5HJk
 - photos/restaurant_order.jpg: SpotOn / Unsplash, https://unsplash.com/photos/EmVrKlt9M3A
 - photos/classroom.jpg: Vitaly Gariev / Unsplash, https://unsplash.com/photos/BBetMyb5ePA
+- photos/hotel_lobby.jpg: Andreas Conrad FrontRowSociety / Unsplash, https://unsplash.com/photos/o_Ihd_1KoMU
+- photos/doctor_office.jpg: Vitaly Gariev / Unsplash, https://unsplash.com/photos/MJmsLpeHPfg
